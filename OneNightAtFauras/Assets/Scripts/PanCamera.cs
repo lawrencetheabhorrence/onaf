@@ -14,7 +14,7 @@ public class PanCamera : MonoBehaviour
 
     void Update() {
         Vector2 mousePos = mouseAction.ReadValue<Vector2>();
-        Debug.Log(transform.position);
+        if (transform.position.y > 0) { return; } // disable camera panning when hiding
         if (mousePos.x <= Screen.width * 0.2 && transform.position.x < maxXTransform) {
             transform.position = transform.position + (Vector3.right * panSpeed * Time.deltaTime);
         } else if (mousePos.x >= Screen.width * 0.8 && transform.position.x > minXTransform) {
