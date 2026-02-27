@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class HideButton : MonoBehaviour
 {
     public Button leftButton, rightButton, leftUnhideButton, rightUnhideButton;
+    public GameObject leftHideView, rightHideView;
     private float startTime;
     public float speed = 1.0F;
     private float journeyLength;
@@ -22,19 +23,34 @@ public class HideButton : MonoBehaviour
         leftUnhideButton.onClick.AddListener(Unhide);
         rightUnhideButton.onClick.AddListener(Unhide);
 
-        leftHidePoint = new Vector3(-32, 100, 0);
-        rightHidePoint = new Vector3(-182, 100, 0);
+        //negated position because the backdrop is moving, not the camera
+        leftHidePoint = -leftHideView.transform.localPosition;
+        rightHidePoint = -rightHideView.transform.localPosition;
+    }
+
+    void Move(Vector3 destination)
+    {
+        inTransition = true;
+        startTime = Time.time;
+        startPosition = transform.position;
+        endPosition = destination;
+        journeyLength = Vector3.Distance(startPosition, endPosition);
     }
 
     void HideLeft() {
         if (!inTransition) {
-            Debug.Log("Hiding");
-            inTransition = true;
-            startTime = Time.time;
+            Debug.Log("Hiding Left");
             prehidePosition = transform.position;
-            startPosition = transform.position;
-            endPosition = leftHidePoint;
-            journeyLength = Vector3.Distance(startPosition, endPosition);
+            Move(leftHidePoint);
+        }
+    }
+
+
+    void HideRight() {
+        if (!inTransition) {
+            Debug.Log("Hiding Right");
+            prehidePosition = transform.position;
+            Move(rightHidePoint);
         }
     }
 
@@ -42,22 +58,7 @@ public class HideButton : MonoBehaviour
     {
         if(!inTransition){
             Debug.Log("Visible");
-            inTransition = true;
-            startTime = Time.time;
-            startPosition = transform.position;
-            endPosition = prehidePosition;
-            journeyLength = Vector3.Distance(startPosition, endPosition);
-        }
-    }
-
-    void HideRight() {
-        if (!inTransition) {
-            inTransition = true;
-            startTime = Time.time;
-            prehidePosition = transform.position;
-            startPosition = transform.position;
-            endPosition = rightHidePoint;
-            journeyLength = Vector3.Distance(startPosition, endPosition);
+            Move(prehidePosition);
         }
     }
 
