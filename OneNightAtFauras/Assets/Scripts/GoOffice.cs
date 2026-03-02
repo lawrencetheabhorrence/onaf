@@ -16,8 +16,4 @@ public class GoOffice : MonoBehaviour
         yield return new WaitForSeconds(4f);
         SceneManager.LoadScene("MainRoom");
     }
-    public void GoBackToOffice()
-    {
-        SceneManager.LoadScene("MainRoom");
-    }
 }
