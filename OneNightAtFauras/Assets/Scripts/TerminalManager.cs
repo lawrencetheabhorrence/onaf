@@ -32,4 +32,83 @@ public class TerminalManager : MonoBehaviour
             return subFolders.Find(f => f.folderName.ToLower() == name.ToLower());
         }
     }
+
+    Folder root;
+    Folder currentFolder;
+
+    void Start()
+    {
+        BuildFileSystem();
+        currentFolder = root;
+
+        inputTxt.onSubmit.AddListener(HandleCommand);
+
+        Print("---Console Ready---");
+        PrintPrompt();
+    }
+
+    void Update()
+    {
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame)
+        {
+            if (commandHistory.Count == 0) return;
+
+            historyIndex--;
+            if (historyIndex < 0) historyIndex = 0;
+
+            inputTxt.text = commandHistory[historyIndex];
+            inputTxt.caretPosition = inputTxt.text.Length;
+        }
+
+        if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+        {
+            if (commandHistory.Count == 0) return;
+
+            historyIndex++;
+            if (historyIndex >= commandHistory.Count)
+            {
+                historyIndex = commandHistory.Count;
+                inputTxt.text = "";
+                return;
+            }
+
+            inputTxt.text = commandHistory[historyIndex];
+            inputTxt.caretPosition = inputTxt.text.Length;
+        }
+    }
+
+    void BuildFileSystem()
+    {
+        root = new Folder("Root");
+
+        Folder documents = new Folder("Documents", root);
+        Folder downloads = new Folder("Downloads", root);
+        Folder games = new Folder("Games", root);
+
+        root.subFolders.Add(documents);
+        root.subFolders.Add(downloads);
+        root.subFolders.Add(games);
+
+        Folder notes = new Folder("Notes", documents);
+        documents.subFolders.Add(notes);
+    }
+
+    void HandleCommand(string input)
+    {
+
+    }
+
+    void PrintPrompt()
+    {
+
+    }
+
+    void Print(string message)
+    {
+        outputTxt.text += "\n" + message;
+
+        Canvas.ForceUpdateCanvases();
+
+        scrollRect.verticalNormalizedPosition = 0f;
+    }
 }
