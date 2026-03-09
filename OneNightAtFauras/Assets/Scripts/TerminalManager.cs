@@ -110,6 +110,19 @@ public class TerminalManager : MonoBehaviour
                     ChangeDirectory(parts[1]);
                 }
                 break;
+
+            case "ls":
+                ListFolders();
+                break;
+
+            case "cls":
+            case "clear":
+                ClearConsole();
+                break;
+
+            default:
+                Print("Unknown command");
+                break;
         }
 
         PrintPrompt();
@@ -134,6 +147,25 @@ public class TerminalManager : MonoBehaviour
         {
             Print("Directory not found");
         }
+    }
+
+    void ListFolders()
+    {
+        if (currentFolder.subFolders.Count == 0)
+        {
+            Print("(empty)");
+            return;
+        }
+
+        foreach (Folder f in currentFolder.subFolders)
+        {
+            Print(f.folderName);
+        }
+    }
+
+    void ClearConsole()
+    {
+        outputTxt.text = "";
     }
     
     void HandleCommand(string input)
