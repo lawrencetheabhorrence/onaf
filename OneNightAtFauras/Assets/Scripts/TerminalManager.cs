@@ -93,14 +93,85 @@ public class TerminalManager : MonoBehaviour
         documents.subFolders.Add(notes);
     }
 
+    void RunCommand(string input)
+    {
+        string[] parts = input.Split(' ');
+        string command = parts[0].ToLower();
+
+        switch (command)
+        {
+            case "cd":
+                if (parts.Length < 2)
+                {
+                    Print("Usage: cd foldername");
+                }
+                else
+                {
+                    ChangeDirectory(parts[1]);
+                }
+                break;
+        }
+
+        PrintPrompt();
+    }
+
+    void ChangeDirectory(string folderName)
+    {
+        if (folderName == "..")
+        {
+            if (currentFolder.parent != null)
+                currentFolder = currentFolder.parent;
+            return;
+        }
+
+        Folder target = currentFolder.GetSubFolder(folderName);
+
+        if (target != null)
+        {
+            currentFolder = target;
+        }
+        else
+        {
+            Print("Directory not found");
+        }
+    }
+    
     void HandleCommand(string input)
     {
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            PrintPrompt();
+            return;
+        }
 
+        Print(GetCurrentPath() + " > " + input);
+
+        commandHistory.Add(input);
+        historyIndex = commandHistory.Count;
+
+        RunCommand(input);
+
+        inputTxt.text = "";
+        inputTxt.ActivateInputField();
+    }
+
+        string GetCurrentPath()
+    {
+        Folder temp = currentFolder;
+        string path = "";
+
+        while (temp != null)
+        {
+            path = "/" + temp.folderName + path;
+            temp = temp.parent;
+        }
+
+        return path;
     }
 
     void PrintPrompt()
     {
-
+        Print(GetCurrentPath() + " >");
     }
 
     void Print(string message)
