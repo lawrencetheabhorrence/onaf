@@ -145,17 +145,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 502350167}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.019298447, y: 0.01918388, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1635352486}
+  m_Father: {fileID: 1606300479}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1202.45, y: -721.42}
-  m_SizeDelta: {x: 9.1764, y: 0.8354}
+  m_AnchoredPosition: {x: -1.5531006, y: -1.7161255}
+  m_SizeDelta: {x: 163.1265, y: 16.4808}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &502350169
 MonoBehaviour:
@@ -201,7 +201,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 666391755}
+      - m_Target: {fileID: 1257675275}
         m_TargetAssemblyTypeName: GoToTerminal, Assembly-CSharp
         m_MethodName: goToLaptopScreen
         m_Mode: 1
@@ -278,18 +278,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522295450}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.019298447, y: 0.01918388, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 901179358}
-  m_Father: {fileID: 1635352486}
+  m_Father: {fileID: 1003521872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1175.87, y: -712.94275}
-  m_SizeDelta: {x: 16.6833, y: 1.4117}
+  m_AnchoredPosition: {x: 0.009155273, y: 1.4923096}
+  m_SizeDelta: {x: 296.5745, y: 27.8504}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &522295452
 MonoBehaviour:
@@ -423,17 +423,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 535554175}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.019298447, y: 0.01918388, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1635352486}
+  m_Father: {fileID: 1962602408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1149.17, y: -721.64484}
-  m_SizeDelta: {x: 9.1764, y: 0.87}
+  m_AnchoredPosition: {x: 1.612793, y: -1.7764282}
+  m_SizeDelta: {x: 163.1265, y: 17.1633}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &535554177
 MonoBehaviour:
@@ -479,7 +479,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 666391755}
+      - m_Target: {fileID: 1257675275}
         m_TargetAssemblyTypeName: GoToTerminal, Assembly-CSharp
         m_MethodName: goToLaptopScreen
         m_Mode: 1
@@ -555,17 +555,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 627233437}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.019298447, y: 0.01918388, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1635352486}
+  m_Father: {fileID: 1962602408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1158.38, y: -721.56}
-  m_SizeDelta: {x: 9.1764, y: 0.8354}
+  m_AnchoredPosition: {x: -1.5467529, y: -1.7442627}
+  m_SizeDelta: {x: 163.1265, y: 16.4808}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &627233439
 MonoBehaviour:
@@ -611,7 +611,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 666391755}
+      - m_Target: {fileID: 1257675275}
         m_TargetAssemblyTypeName: GoToTerminal, Assembly-CSharp
         m_MethodName: goToTerminalSystem
         m_Mode: 1
@@ -697,7 +697,7 @@ Camera:
   m_GameObject: {fileID: 666391751}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
+  m_ClearFlags: 2
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -717,13 +717,13 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
+    width: 1600
+    height: 900
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 100
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -766,6 +766,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6b8347581e6f214bb894dd0ce9a4f9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoToTerminal
+  TerminalScreen: {fileID: 0}
+  CameraScreen: {fileID: 0}
+  LaptopScreen: {fileID: 0}
 --- !u!1 &901179357
 GameObject:
   m_ObjectHideFlags: 0
@@ -800,8 +803,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.8121, y: 0.4756}
-  m_SizeDelta: {x: 7.6998, y: 1.5351}
+  m_AnchoredPosition: {x: 1.869, y: -0.82203}
+  m_SizeDelta: {x: 283.575, y: 26.206}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &901179359
 MonoBehaviour:
@@ -850,14 +853,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 3
-  m_fontSizeBase: 3
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -914,7 +917,7 @@ GameObject:
   - component: {fileID: 1003521872}
   - component: {fileID: 1003521873}
   m_Layer: 0
-  m_Name: Laptop Screen
+  m_Name: LaptopScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -929,10 +932,13 @@ Transform:
   m_GameObject: {fileID: 1003521871}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 99, y: -1.1246, z: 0}
-  m_LocalScale: {x: 2.9118059, y: 2.640712, z: 0}
+  m_LocalPosition: {x: 1270.401, y: 714.27, z: 0}
+  m_LocalScale: {x: 233.17682, y: 235.4847, z: 0}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 522295451}
+  - {fileID: 1287087347}
+  - {fileID: 1111114248}
   m_Father: {fileID: 1257675274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1003521873
@@ -1020,17 +1026,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1111114247}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.019298447, y: 0.01918388, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1635352486}
+  m_Father: {fileID: 1003521872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1171.3, y: -721.63}
-  m_SizeDelta: {x: 9.1764, y: 0.87}
+  m_AnchoredPosition: {x: 1.5769043, y: -1.7955933}
+  m_SizeDelta: {x: 163.1265, y: 17.1633}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1111114249
 MonoBehaviour:
@@ -1076,7 +1082,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 666391755}
+      - m_Target: {fileID: 1257675275}
         m_TargetAssemblyTypeName: GoToTerminal, Assembly-CSharp
         m_MethodName: goToCameraSystem
         m_Mode: 1
@@ -1152,17 +1158,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1111815295}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.019298447, y: 0.01918388, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1635352486}
+  m_Father: {fileID: 1606300479}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1193.24, y: -721.5048}
-  m_SizeDelta: {x: 9.1764, y: 0.87}
+  m_AnchoredPosition: {x: 1.6064453, y: -1.74823}
+  m_SizeDelta: {x: 163.1265, y: 17.1633}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1111815297
 MonoBehaviour:
@@ -1208,7 +1214,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 666391755}
+      - m_Target: {fileID: 1257675275}
         m_TargetAssemblyTypeName: GoToTerminal, Assembly-CSharp
         m_MethodName: goToCameraSystem
         m_Mode: 1
@@ -1364,6 +1370,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1257675274}
+  - component: {fileID: 1257675275}
   m_Layer: 0
   m_Name: Screen
   m_TagString: Untagged
@@ -1379,17 +1386,31 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1257675273}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.15444, y: 2.21021, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1273.3405, y: -715.3307, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1635352486}
   - {fileID: 1003521872}
   - {fileID: 1962602408}
   - {fileID: 1606300479}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1635352486}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1257675275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257675273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b8347581e6f214bb894dd0ce9a4f9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoToTerminal
+  TerminalScreen: {fileID: 1606300478}
+  CameraScreen: {fileID: 1962602407}
+  LaptopScreen: {fileID: 1003521871}
 --- !u!1 &1287087346
 GameObject:
   m_ObjectHideFlags: 0
@@ -1416,17 +1437,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1287087346}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.019298447, y: 0.01918388, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1635352486}
+  m_Father: {fileID: 1003521872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1180.51, y: -721.54517}
-  m_SizeDelta: {x: 9.1764, y: 0.8354}
+  m_AnchoredPosition: {x: -1.5826416, y: -1.7634277}
+  m_SizeDelta: {x: 163.1265, y: 16.4808}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1287087348
 MonoBehaviour:
@@ -1472,7 +1493,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 666391755}
+      - m_Target: {fileID: 1257675275}
         m_TargetAssemblyTypeName: GoToTerminal, Assembly-CSharp
         m_MethodName: goToTerminalSystem
         m_Mode: 1
@@ -1612,7 +1633,7 @@ GameObject:
   - component: {fileID: 1606300479}
   - component: {fileID: 1606300480}
   m_Layer: 0
-  m_Name: Terminal Screen
+  m_Name: TerminalScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1627,10 +1648,12 @@ Transform:
   m_GameObject: {fileID: 1606300478}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 77, y: -1.1246, z: 0}
-  m_LocalScale: {x: 2.9118059, y: 2.640712, z: 0}
+  m_LocalPosition: {x: 1270.401, y: 714.27, z: 0}
+  m_LocalScale: {x: 233.1768, y: 235.4847, z: 0}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 502350168}
+  - {fileID: 1111815296}
   m_Father: {fileID: 1257675274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1606300480
@@ -1718,25 +1741,19 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1635352485}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 522295451}
-  - {fileID: 1287087347}
-  - {fileID: 627233438}
-  - {fileID: 535554176}
-  - {fileID: 502350168}
-  - {fileID: 1111114248}
-  - {fileID: 1111815296}
-  m_Father: {fileID: 1257675274}
+  - {fileID: 1257675274}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1274.82, y: 715.74}
-  m_SizeDelta: {x: 2560, y: 1440}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &1635352487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1766,17 +1783,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1600, y: 900}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &1635352489
 Canvas:
   m_ObjectHideFlags: 0
@@ -1786,8 +1803,8 @@ Canvas:
   m_GameObject: {fileID: 1635352485}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 666391753}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -1811,7 +1828,7 @@ GameObject:
   - component: {fileID: 1962602408}
   - component: {fileID: 1962602409}
   m_Layer: 0
-  m_Name: Camera Screen
+  m_Name: CameraScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1826,10 +1843,12 @@ Transform:
   m_GameObject: {fileID: 1962602407}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 121, y: -1.19, z: 0}
-  m_LocalScale: {x: 2.9118059, y: 2.640712, z: 0}
+  m_LocalPosition: {x: 1270.401, y: 714.27, z: 0}
+  m_LocalScale: {x: 233.1768, y: 235.4847, z: 0}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 627233438}
+  - {fileID: 535554176}
   m_Father: {fileID: 1257675274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1962602409
@@ -1898,4 +1917,4 @@ SceneRoots:
   - {fileID: 666391754}
   - {fileID: 1579972157}
   - {fileID: 1121248863}
-  - {fileID: 1257675274}
+  - {fileID: 1635352486}

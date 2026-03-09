@@ -1,19 +1,37 @@
 using UnityEngine;
+using UnityEngine.Scripting;
 
 public class GoToTerminal : MonoBehaviour
 {
+    public GameObject TerminalScreen;
+    public GameObject CameraScreen;
+    public GameObject LaptopScreen;
+
+    void Awake()
+    {
+        if (TerminalScreen != null) TerminalScreen.SetActive(false);
+        if (CameraScreen != null) CameraScreen.SetActive(false);
+        if (LaptopScreen != null) LaptopScreen.SetActive(true);
+    }
+
     public void goToTerminalSystem()
     {
-        transform.position = new Vector3(78f, transform.position.y, transform.position.z);
+        TerminalScreen.SetActive(true);
+        CameraScreen.SetActive(false);
+        LaptopScreen.SetActive(false);
     }
 
     public void goToCameraSystem()
     {
-        transform.position = new Vector3(122f, transform.position.y, transform.position.z);
+        TerminalScreen.SetActive(false);
+        CameraScreen.SetActive(true);
+        LaptopScreen.SetActive(false);
     }
 
     public void goToLaptopScreen()
     {
-        transform.position = new Vector3(100f, transform.position.y, transform.position.z);
+        TerminalScreen.SetActive(false);
+        CameraScreen.SetActive(false);
+        LaptopScreen.SetActive(true);
     }
 }
