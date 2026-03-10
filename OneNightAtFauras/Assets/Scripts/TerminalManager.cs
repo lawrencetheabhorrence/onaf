@@ -160,7 +160,29 @@ public class TerminalManager : MonoBehaviour
                 }
                 else
                 {
-                    //FileFunction();
+                    
+                }
+                break;
+
+            case "encrypt":
+                if (parts.Length < 2)
+                {
+                    TaskFunction("Encrypt", 0.05f);
+                }
+                else
+                {
+
+                }
+                break;
+
+            case "transfer":
+                if (parts.Length < 2)
+                {
+                    TaskFunction("Transfer", 0.025f);
+                }
+                else
+                {
+
                 }
                 break;
 
