@@ -1,9 +1,16 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+using static UnityEngine.InputSystem.HID.HID;
 
 public class TerminalManager : MonoBehaviour
 {
@@ -12,6 +19,9 @@ public class TerminalManager : MonoBehaviour
     public TMP_InputField inputTxt;
     public TMP_Text outputTxt;
     public ScrollRect scrollRect;
+    public ProgressBar taskProgressBar;
+    public TMP_Text popupText;      // Text inside popup
+    public GameObject popupWindow;
 
     public TextAsset fileJSON;
 
@@ -143,12 +153,31 @@ public class TerminalManager : MonoBehaviour
                 ClearConsole();
                 break;
 
+            case "decrypt":
+                if (parts.Length < 2)
+                {
+                    TaskFunction("Decrypt", 0.25f);
+                }
+                else
+                {
+                    //FileFunction();
+                }
+                break;
+
             default:
                 Print("Unknown command");
                 break;
         }
 
         PrintPrompt();
+    }
+
+    void TaskFunction(string taskOperation, float fillUpSpeed)
+    {
+
+        popupText.text = taskOperation + "ing file...";
+        popupWindow.SetActive(true);
+        taskProgressBar.StartProgress(fillUpSpeed);
     }
 
     void ChangeDirectory(string folderName)
