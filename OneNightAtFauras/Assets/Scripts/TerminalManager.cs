@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -39,8 +40,8 @@ public class TerminalManager : MonoBehaviour
     public class FileNode {
         public string name;
         public string type;
-        public FileNode[] children;
         public FileNode parent;
+        public FileNode[] children;
 
         public FileNode(string name, string type="file") {
             this.name = name;
@@ -49,12 +50,13 @@ public class TerminalManager : MonoBehaviour
 
         public FileNode GetSubFolder(string name)
         {
-            return this.children.Find(f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
+            return Array.Find(this.children, f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
         }
     }
 
-    Folder root;
-    Folder currentFolder;
+
+    FileNode root;
+    FileNode currentFolder;
 
     void Start()
     {
@@ -110,6 +112,8 @@ public class TerminalManager : MonoBehaviour
         // parsed from JSON
         FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
         assignParentsToChildNodes(rootParsed);
+        root = rootParsed;
+        currentFolder = rootParsed;
     }
 
     void RunCommand(string input)
@@ -156,7 +160,7 @@ public class TerminalManager : MonoBehaviour
             return;
         }
 
-        Folder target = currentFolder.GetSubFolder(folderName);
+        FileNode target = currentFolder.GetSubFolder(folderName);
 
         if (target != null)
         {
@@ -170,15 +174,15 @@ public class TerminalManager : MonoBehaviour
 
     void ListFolders()
     {
-        if (currentFolder.subFolders.Count == 0)
+        if (currentFolder.children.Length == 0)
         {
             Print("(empty)");
             return;
         }
 
-        foreach (Folder f in currentFolder.subFolders)
+        foreach (FileNode f in currentFolder.children)
         {
-            Print(f.folderName);
+            Print(f.name);
         }
     }
 
@@ -208,12 +212,12 @@ public class TerminalManager : MonoBehaviour
 
         string GetCurrentPath()
     {
-        Folder temp = currentFolder;
+        FileNode temp = currentFolder;
         string path = "";
 
         while (temp != null)
         {
-            path = "/" + temp.folderName + path;
+            path = "/" + temp.name + path;
             temp = temp.parent;
         }
 
