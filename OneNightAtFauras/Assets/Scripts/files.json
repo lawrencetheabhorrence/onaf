@@ -9,6 +9,7 @@
 				{
 					"name": "Notes",
 					"type": "folder",
+					"encrypted": true,
 					"children": []
 				}
 			]

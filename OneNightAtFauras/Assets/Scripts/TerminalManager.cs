@@ -50,6 +50,7 @@ public class TerminalManager : MonoBehaviour
     public class FileNode {
         public string name;
         public string type;
+        public bool encrypted = false;
         public FileNode parent;
         public FileNode[] children;
 

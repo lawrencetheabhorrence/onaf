@@ -316,9 +316,9 @@ MonoBehaviour:
   inputTxt: {fileID: 1283258650}
   outputTxt: {fileID: 1932479455}
   scrollRect: {fileID: 1070759403}
-  taskProgressBar: {fileID: 0}
-  popupText: {fileID: 0}
-  popupWindow: {fileID: 0}
+  taskProgressBar: {fileID: 1440481513}
+  popupText: {fileID: 1471248356}
+  popupWindow: {fileID: 1677753401}
   fileJSON: {fileID: 4900000, guid: 77ffb3e3835a5e02f8c94878f661a212, type: 3}
 --- !u!1 &271616930
 GameObject:
@@ -1797,6 +1797,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1147945149}
   m_CullTransparentMesh: 1
+--- !u!1 &1256743459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1256743460}
+  - component: {fileID: 1256743461}
+  m_Layer: 0
+  m_Name: TerminalManager (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1256743460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1256743459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1606300479}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1256743461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1256743459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eab85056123a0141a18f00c758478ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  inputTxt: {fileID: 1283258650}
+  outputTxt: {fileID: 1932479455}
+  scrollRect: {fileID: 1070759403}
+  taskProgressBar: {fileID: 1440481513}
+  popupText: {fileID: 1471248356}
+  popupWindow: {fileID: 1677753401}
+  fileJSON: {fileID: 4900000, guid: 77ffb3e3835a5e02f8c94878f661a212, type: 3}
 --- !u!1 &1257675273
 GameObject:
   m_ObjectHideFlags: 0
@@ -2531,8 +2582,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProgressBar
   fillSpeed: 0.5
-  ProgressBarText: {fileID: 0}
-  popupWindow: {fileID: 0}
+  ProgressBarText: {fileID: 1471248356}
+  popupWindow: {fileID: 1677753401}
   finished: 0
 --- !u!1 &1442523499
 GameObject:
@@ -2790,7 +2841,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 214134468}
   m_Direction: 2
   m_Value: 1.0000001
-  m_Size: 0.20495209
+  m_Size: 0.2049521
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2944,6 +2995,7 @@ Transform:
   m_Children:
   - {fileID: 1440481511}
   - {fileID: 237674895}
+  - {fileID: 1256743460}
   - {fileID: 502350168}
   - {fileID: 1111815296}
   - {fileID: 1070759402}
