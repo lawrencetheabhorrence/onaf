@@ -46,6 +46,11 @@ public class TerminalManager : MonoBehaviour
             this.name = name;
             this.type=type;
         }
+
+        public FileNode GetSubFolder(string name)
+        {
+            return this.children.Find(f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
+        }
     }
 
     Folder root;
@@ -102,19 +107,6 @@ public class TerminalManager : MonoBehaviour
 
     void BuildFileSystem()
     {
-        root = new Folder("Root");
-
-        Folder documents = new Folder("Documents", root);
-        Folder downloads = new Folder("Downloads", root);
-        Folder games = new Folder("Games", root);
-
-        root.subFolders.Add(documents);
-        root.subFolders.Add(downloads);
-        root.subFolders.Add(games);
-
-        Folder notes = new Folder("Notes", documents);
-        documents.subFolders.Add(notes);
-
         // parsed from JSON
         FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
         assignParentsToChildNodes(rootParsed);
