@@ -235,6 +235,6 @@ public class TerminalManager : MonoBehaviour
 
         Canvas.ForceUpdateCanvases();
 
-        scrollRect.verticalNormalizedPosition = 0f;
+        // scrollRect.verticalNormalizedPosition = 0f;
     }
 }
