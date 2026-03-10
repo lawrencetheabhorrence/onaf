@@ -1,0 +1,27 @@
+{
+	"name": "",
+	"type": "folder",
+	"children": [
+		{
+			"name": "Documents",
+			"type": "folder",
+			"children": [
+				{
+					"name": "Notes",
+					"type": "folder",
+					"children": []
+				}
+			]
+		},
+		{
+			"name": "Downloads",
+			"type": "folder",
+			"children": []
+		},
+		{
+			"name": "Games",
+			"type": "folder",
+			"children": []
+		}
+	]
+}

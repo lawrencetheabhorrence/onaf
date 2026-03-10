@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -11,6 +12,8 @@ public class TerminalManager : MonoBehaviour
     public TMP_InputField inputTxt;
     public TMP_Text outputTxt;
     public ScrollRect scrollRect;
+
+    public TextAsset fileJSON;
 
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
@@ -33,8 +36,27 @@ public class TerminalManager : MonoBehaviour
         }
     }
 
-    Folder root;
-    Folder currentFolder;
+    [System.Serializable]
+    public class FileNode {
+        public string name;
+        public string type;
+        public FileNode parent;
+        public FileNode[] children;
+
+        public FileNode(string name, string type="file") {
+            this.name = name;
+            this.type=type;
+        }
+
+        public FileNode GetSubFolder(string name)
+        {
+            return Array.Find(this.children, f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
+        }
+    }
+
+
+    FileNode root;
+    FileNode currentFolder;
 
     void Start()
     {
@@ -77,20 +99,21 @@ public class TerminalManager : MonoBehaviour
         }
     }
 
+    void assignParentsToChildNodes(FileNode parent) {
+        Debug.Log("Parent: " + parent.name);
+        foreach (FileNode childNode in parent.children) {
+            childNode.parent = parent;
+            assignParentsToChildNodes(childNode);
+        }
+    }
+
     void BuildFileSystem()
     {
-        root = new Folder("Root");
-
-        Folder documents = new Folder("Documents", root);
-        Folder downloads = new Folder("Downloads", root);
-        Folder games = new Folder("Games", root);
-
-        root.subFolders.Add(documents);
-        root.subFolders.Add(downloads);
-        root.subFolders.Add(games);
-
-        Folder notes = new Folder("Notes", documents);
-        documents.subFolders.Add(notes);
+        // parsed from JSON
+        FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
+        assignParentsToChildNodes(rootParsed);
+        root = rootParsed;
+        currentFolder = rootParsed;
     }
 
     void RunCommand(string input)
@@ -137,7 +160,7 @@ public class TerminalManager : MonoBehaviour
             return;
         }
 
-        Folder target = currentFolder.GetSubFolder(folderName);
+        FileNode target = currentFolder.GetSubFolder(folderName);
 
         if (target != null)
         {
@@ -151,15 +174,15 @@ public class TerminalManager : MonoBehaviour
 
     void ListFolders()
     {
-        if (currentFolder.subFolders.Count == 0)
+        if (currentFolder.children.Length == 0)
         {
             Print("(empty)");
             return;
         }
 
-        foreach (Folder f in currentFolder.subFolders)
+        foreach (FileNode f in currentFolder.children)
         {
-            Print(f.folderName);
+            Print(f.name);
         }
     }
 
@@ -189,12 +212,12 @@ public class TerminalManager : MonoBehaviour
 
         string GetCurrentPath()
     {
-        Folder temp = currentFolder;
+        FileNode temp = currentFolder;
         string path = "";
 
         while (temp != null)
         {
-            path = "/" + temp.folderName + path;
+            path = "/" + temp.name + path;
             temp = temp.parent;
         }
 
