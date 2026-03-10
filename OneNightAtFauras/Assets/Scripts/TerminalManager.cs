@@ -12,6 +12,8 @@ public class TerminalManager : MonoBehaviour
     public TMP_Text outputTxt;
     public ScrollRect scrollRect;
 
+    public TextAsset fileJSON;
+
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
 
@@ -30,6 +32,19 @@ public class TerminalManager : MonoBehaviour
         public Folder GetSubFolder(string name)
         {
             return subFolders.Find(f => f.folderName.ToLower() == name.ToLower());
+        }
+    }
+
+    [System.Serializable]
+    public class FileNode {
+        public string name;
+        public string type;
+        public FileNode[] children;
+        public FileNode parent;
+
+        public FileNode(string name, string type="file") {
+            this.name = name;
+            this.type=type;
         }
     }
 
@@ -77,6 +92,14 @@ public class TerminalManager : MonoBehaviour
         }
     }
 
+    void assignParentsToChildNodes(FileNode parent) {
+        Debug.Log("Parent: " + parent.name);
+        foreach (FileNode childNode in parent.children) {
+            childNode.parent = parent;
+            assignParentsToChildNodes(childNode);
+        }
+    }
+
     void BuildFileSystem()
     {
         root = new Folder("Root");
@@ -91,6 +114,10 @@ public class TerminalManager : MonoBehaviour
 
         Folder notes = new Folder("Notes", documents);
         documents.subFolders.Add(notes);
+
+        // parsed from JSON
+        FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
+        assignParentsToChildNodes(rootParsed);
     }
 
     void RunCommand(string input)
