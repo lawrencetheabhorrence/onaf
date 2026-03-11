@@ -195,14 +195,16 @@ public class TerminalManager : MonoBehaviour
                 break;
 
             case "encrypt":
+                // should add a timer here
+                TaskFunction("Encrypt", 0.05f);
                 if (parts.Length == 2)
                 {
-                    TaskFunction("Encrypt", 0.05f);
                     EncryptFile(parts[1]);
                 }
                 else
                 {
-
+                    currentFolder.encrypted = true;
+                    Print("Current folder encrypted");
                 }
                 break;
 
