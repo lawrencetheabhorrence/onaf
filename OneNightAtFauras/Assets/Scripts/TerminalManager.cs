@@ -68,7 +68,7 @@ public class TerminalManager : MonoBehaviour
 
         public FileNode FindFileNode(string[] pathParts)
         {
-            FileNode foundChild;
+            FileNode foundChild = null;
             if (pathParts.Length < 1)
             {
                 Debug.Log("invalid path given to FindFileNode");
@@ -82,12 +82,12 @@ public class TerminalManager : MonoBehaviour
                 return foundChild;
             }
 
-            return foundChild.FindFileNode(pathParts.Skip(1));
+            return foundChild.FindFileNode(pathParts[2..]);
         }
 
         public FileNode FindFileNode(string name)
         {
-            string[] pathParts = name.split("/")[0];
+            string[] pathParts = name.Split("/");
             return this.FindFileNode(pathParts);
         }
     }
@@ -276,9 +276,9 @@ public class TerminalManager : MonoBehaviour
     void EncryptFile(string fileName)
     {
         // I WILL FIX THIS IF ELSE HELL LATER
-        if (fileName[0] != "/")
+        if (fileName[0] != '/')
         {
-            if (fileName.startsWith("./"))
+            if (fileName.StartsWith("./"))
             {
                 if (fileName.Length == 2)
                 {
