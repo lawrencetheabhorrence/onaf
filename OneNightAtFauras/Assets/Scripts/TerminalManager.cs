@@ -276,28 +276,21 @@ public class TerminalManager : MonoBehaviour
     void EncryptFile(string fileName)
     {
         // I WILL FIX THIS IF ELSE HELL LATER
-        if (fileName[0] != '/')
+        FileNode foundFile = null;
+        FileNode searchParent = fileName[0] == '/' ? root : currentFolder;
+        string fileNameStripped = fileName;
+        if (fileName == "./") { foundFile = currentFolder; }
+        if (fileName.StartsWith("./") && fileName.Length > 2) { fileNameStripped = fileName[2..]; }
+        if (fileName[0] == '/') { fileNameStripped = fileName[1..]; }
+
+        if (foundFile == null)
         {
-            if (fileName.StartsWith("./"))
-            {
-                if (fileName.Length == 2)
-                {
-                    currentFolder.encrypted = true;
-                }
-                else
-                {
-                    currentFolder.FindFileNode(fileName.Substring(2)).encrypted = true;
-                }
-            }
-            else
-            {
-                currentFolder.FindFileNode(fileName).encrypted = true;
-            }
+            foundFile = searchParent.FindFileNode(fileNameStripped);
         }
-        else
-        {
-            root.FindFileNode(fileName).encrypted = true;
-        }
+
+        foundFile.encrypted = true;
+
+        Debug.Log("found file " + foundFile.name + "and encrypted is " + foundFile.encrypted);
     }
 
     void HandleCommand(string input)
