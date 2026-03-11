@@ -47,21 +47,48 @@ public class TerminalManager : MonoBehaviour
     }
 
     [System.Serializable]
-    public class FileNode {
+    public class FileNode
+    {
         public string name;
         public string type;
         public bool encrypted = false;
         public FileNode parent;
         public FileNode[] children;
 
-        public FileNode(string name, string type="file") {
+        public FileNode(string name, string type = "file")
+        {
             this.name = name;
-            this.type=type;
+            this.type = type;
         }
 
         public FileNode GetSubFolder(string name)
         {
             return Array.Find(this.children, f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
+        }
+
+        public FileNode FindFileNode(string[] pathParts)
+        {
+            FileNode foundChild;
+            if (pathParts.Length < 1)
+            {
+                Debug.Log("invalid path given to FindFileNode");
+                return foundChild;
+            }
+
+            foundChild = Array.Find(this.children, f => (f.name.ToLower() == name.ToLower()));
+
+            if (pathParts.Length == 1)
+            {
+                return foundChild;
+            }
+
+            return foundChild.FindFileNode(pathParts.Skip(1));
+        }
+
+        public FileNode FindFileNode(string name)
+        {
+            string[] pathParts = name.split("/")[0];
+            return this.FindFileNode(pathParts);
         }
     }
 
@@ -110,9 +137,11 @@ public class TerminalManager : MonoBehaviour
         }
     }
 
-    void assignParentsToChildNodes(FileNode parent) {
+    void assignParentsToChildNodes(FileNode parent)
+    {
         Debug.Log("Parent: " + parent.name);
-        foreach (FileNode childNode in parent.children) {
+        foreach (FileNode childNode in parent.children)
+        {
             childNode.parent = parent;
             assignParentsToChildNodes(childNode);
         }
@@ -161,14 +190,15 @@ public class TerminalManager : MonoBehaviour
                 }
                 else
                 {
-                    
+
                 }
                 break;
 
             case "encrypt":
-                if (parts.Length < 2)
+                if (parts.Length == 2)
                 {
                     TaskFunction("Encrypt", 0.05f);
+                    EncryptFile(parts[1]);
                 }
                 else
                 {
@@ -242,7 +272,34 @@ public class TerminalManager : MonoBehaviour
     {
         outputTxt.text = "";
     }
-    
+
+    void EncryptFile(string fileName)
+    {
+        // I WILL FIX THIS IF ELSE HELL LATER
+        if (fileName[0] != "/")
+        {
+            if (fileName.startsWith("./"))
+            {
+                if (fileName.Length == 2)
+                {
+                    currentFolder.encrypted = true;
+                }
+                else
+                {
+                    currentFolder.FindFileNode(fileName.Substring(2)).encrypted = true;
+                }
+            }
+            else
+            {
+                currentFolder.FindFileNode(fileName).encrypted = true;
+            }
+        }
+        else
+        {
+            root.FindFileNode(fileName).encrypted = true;
+        }
+    }
+
     void HandleCommand(string input)
     {
         if (string.IsNullOrWhiteSpace(input))
@@ -262,7 +319,7 @@ public class TerminalManager : MonoBehaviour
         inputTxt.ActivateInputField();
     }
 
-        string GetCurrentPath()
+    string GetCurrentPath()
     {
         FileNode temp = currentFolder;
         string path = "";
