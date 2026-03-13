@@ -68,6 +68,7 @@ public class TerminalManager : MonoBehaviour
 
         public FileNode FindFileNode(string[] pathParts)
         {
+            Debug.Log("Searching in node: " + this.name + "; search term is " + pathParts[0]);
             FileNode foundChild = null;
             if (pathParts.Length < 1)
             {
@@ -75,14 +76,14 @@ public class TerminalManager : MonoBehaviour
                 return foundChild;
             }
 
-            foundChild = Array.Find(this.children, f => (f.name.ToLower() == name.ToLower()));
+            foundChild = Array.Find(this.children, f => (f.name.ToLower() == pathParts[0].ToLower()));
 
             if (pathParts.Length == 1)
             {
                 return foundChild;
             }
 
-            return foundChild.FindFileNode(pathParts[2..]);
+            return foundChild.FindFileNode(pathParts[1..]);
         }
 
         public FileNode FindFileNode(string name)
@@ -189,6 +190,7 @@ public class TerminalManager : MonoBehaviour
                 if (parts.Length == 2)
                 {
                     SetFileEncryption(parts[1], true);
+                    Print("File " + parts[1] + " encrypted");
                 }
                 else
                 {
@@ -293,6 +295,7 @@ public class TerminalManager : MonoBehaviour
             foundFile = searchParent.FindFileNode(fileNameStripped);
         }
 
+        Debug.Log("foundFile " + foundFile.name);
         foundFile.encrypted = encrypted;
 
         // find task with file name of file

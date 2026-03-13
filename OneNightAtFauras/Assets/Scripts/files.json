@@ -10,7 +10,14 @@
 					"name": "Notes",
 					"type": "folder",
 					"encrypted": true,
-					"children": []
+					"children": [
+						{
+							"name": "test",
+							"type": "file",
+							"encrypted": false,
+							"children": []
+						}
+					]
 				}
 			]
 		},
