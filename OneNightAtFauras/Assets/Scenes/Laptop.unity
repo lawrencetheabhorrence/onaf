@@ -152,6 +152,7 @@ RectTransform:
   - {fileID: 1966697847}
   - {fileID: 1280038335}
   - {fileID: 886829647}
+  - {fileID: 1580080314}
   m_Father: {fileID: 580305231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -320,6 +321,7 @@ MonoBehaviour:
   outputTxt: {fileID: 1932479455}
   scrollRect: {fileID: 1070759403}
   fileJSON: {fileID: 4900000, guid: 77ffb3e3835a5e02f8c94878f661a212, type: 3}
+  taskManager: {fileID: 1580080315}
 --- !u!1 &271616930
 GameObject:
   m_ObjectHideFlags: 0
@@ -2790,6 +2792,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1580080312
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1580080314}
+  - component: {fileID: 1580080315}
+  m_Layer: 0
+  m_Name: TaskManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1580080314
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1580080312}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.73263884, y: -0.109312505, z: 57.31563}
+  m_LocalScale: {x: 0.00569282, y: 0.005637026, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 120260000}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1580080315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1580080312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1b5ebcb6cd288356a90fa2e9220699d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskManager
+  taskOutput: {fileID: 886829648}
+  taskJSON: {fileID: 4900000, guid: d902fa5296d24576c91b3ef7f849aecf, type: 3}
 --- !u!1 &1606300478
 GameObject:
   m_ObjectHideFlags: 0
