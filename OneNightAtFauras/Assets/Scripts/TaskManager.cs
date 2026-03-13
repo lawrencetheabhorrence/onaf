@@ -58,7 +58,9 @@ public class TaskManager : MonoBehaviour
 
     public void completeTask(Task task)
     {
+        Debug.Log("task " + task.type + " " + task.target + " is completing");
         taskList.tasks.Remove(task);
+        Debug.Log("task " + task.type + " " + task.target + " is completed");
         UpdateTaskOutput();
     }
 

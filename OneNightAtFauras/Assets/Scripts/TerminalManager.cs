@@ -301,6 +301,8 @@ public class TerminalManager : MonoBehaviour
         // find task with file name of file
         Task foundTask = taskManager.searchTask(encrypted ? "encrypt" : "decrypt", foundFile.name);
 
+        taskManager.completeTask(foundTask);
+
         Debug.Log("found file " + foundFile.name + "and encrypted is " + foundFile.encrypted);
     }
 
