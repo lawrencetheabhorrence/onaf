@@ -62,6 +62,10 @@ public class TaskManager : MonoBehaviour
         UpdateTaskOutput();
     }
 
+    public Task searchTask(string type, string name)
+    {
+        return taskList.tasks.Find((t) => (t.type.ToLower() == type) && (t.target == name));
+    }
 
     void UpdateTaskOutput()
     {

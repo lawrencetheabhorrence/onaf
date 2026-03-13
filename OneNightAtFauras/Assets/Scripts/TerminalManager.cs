@@ -2,14 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using TMPro;
 using UnityEditor;
-using UnityEngine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using UnityEngine.UI;
 using UnityEngine.UIElements;
+using static TaskManager;
 using static UnityEngine.InputSystem.HID.HID;
 
 public class TerminalManager : MonoBehaviour
@@ -185,28 +183,31 @@ public class TerminalManager : MonoBehaviour
                 ClearConsole();
                 break;
 
-            case "decrypt":
-                if (parts.Length < 2)
-                {
-                    TaskFunction("Decrypt", 0.25f);
-                }
-                else
-                {
-
-                }
-                break;
-
             case "encrypt":
                 // should add a timer here
                 TaskFunction("Encrypt", 0.05f);
                 if (parts.Length == 2)
                 {
-                    EncryptFile(parts[1]);
+                    SetFileEncryption(parts[1], true);
                 }
                 else
                 {
                     currentFolder.encrypted = true;
                     Print("Current folder encrypted");
+                }
+                break;
+
+            case "decrypt":
+                // should add a timer here
+                TaskFunction("Decrypt", 0.05f);
+                if (parts.Length == 2)
+                {
+                    SetFileEncryption(parts[1], false);
+                }
+                else
+                {
+                    currentFolder.encrypted = false;
+                    Print("Current folder decrypted");
                 }
                 break;
 
@@ -277,7 +278,7 @@ public class TerminalManager : MonoBehaviour
         outputTxt.text = "";
     }
 
-    void EncryptFile(string fileName)
+    void SetFileEncryption(string fileName, bool encrypted)
     {
         // I WILL FIX THIS IF ELSE HELL LATER
         FileNode foundFile = null;
@@ -292,7 +293,10 @@ public class TerminalManager : MonoBehaviour
             foundFile = searchParent.FindFileNode(fileNameStripped);
         }
 
-        foundFile.encrypted = true;
+        foundFile.encrypted = encrypted;
+
+        // find task with file name of file
+        Task foundTask = taskManager.searchTask(encrypted ? "encrypt" : "decrypt", foundFile.name);
 
         Debug.Log("found file " + foundFile.name + "and encrypted is " + foundFile.encrypted);
     }
