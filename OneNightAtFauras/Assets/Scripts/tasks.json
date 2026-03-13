@@ -1,0 +1,12 @@
+{
+	"tasks": [
+		{
+			"type": "encrypt",
+			"target": "test"
+		},
+		{
+			"type": "decrypt",
+			"target": "test2"
+		}
+	]
+}
