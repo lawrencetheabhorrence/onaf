@@ -2,11 +2,11 @@
 	"tasks": [
 		{
 			"type": "encrypt",
-			"target": "filename1"
+			"target": "test"
 		},
 		{
 			"type": "decrypt",
-			"target": "filename2"
+			"target": "test2"
 		}
 	]
 }
