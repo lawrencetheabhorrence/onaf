@@ -14,6 +14,7 @@ public class TerminalManager : MonoBehaviour
     public ScrollRect scrollRect;
 
     public TextAsset fileJSON;
+    public TaskManager taskManager;
 
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
@@ -37,15 +38,17 @@ public class TerminalManager : MonoBehaviour
     }
 
     [System.Serializable]
-    public class FileNode {
+    public class FileNode
+    {
         public string name;
         public string type;
         public FileNode parent;
         public FileNode[] children;
 
-        public FileNode(string name, string type="file") {
+        public FileNode(string name, string type = "file")
+        {
             this.name = name;
-            this.type=type;
+            this.type = type;
         }
 
         public FileNode GetSubFolder(string name)
@@ -99,9 +102,11 @@ public class TerminalManager : MonoBehaviour
         }
     }
 
-    void assignParentsToChildNodes(FileNode parent) {
+    void assignParentsToChildNodes(FileNode parent)
+    {
         Debug.Log("Parent: " + parent.name);
-        foreach (FileNode childNode in parent.children) {
+        foreach (FileNode childNode in parent.children)
+        {
             childNode.parent = parent;
             assignParentsToChildNodes(childNode);
         }
@@ -190,7 +195,7 @@ public class TerminalManager : MonoBehaviour
     {
         outputTxt.text = "";
     }
-    
+
     void HandleCommand(string input)
     {
         if (string.IsNullOrWhiteSpace(input))
@@ -210,7 +215,7 @@ public class TerminalManager : MonoBehaviour
         inputTxt.ActivateInputField();
     }
 
-        string GetCurrentPath()
+    string GetCurrentPath()
     {
         FileNode temp = currentFolder;
         string path = "";
