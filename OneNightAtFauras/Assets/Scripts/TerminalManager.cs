@@ -1,9 +1,16 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+using static UnityEngine.InputSystem.HID.HID;
 
 public class TerminalManager : MonoBehaviour
 {
@@ -12,9 +19,13 @@ public class TerminalManager : MonoBehaviour
     public TMP_InputField inputTxt;
     public TMP_Text outputTxt;
     public ScrollRect scrollRect;
+    public ProgressBar taskProgressBar;
+    public TMP_Text popupText;      // Text inside popup
+    public GameObject popupWindow;
+
+    public TaskManager taskManager;
 
     public TextAsset fileJSON;
-    public TaskManager taskManager;
 
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
@@ -42,6 +53,7 @@ public class TerminalManager : MonoBehaviour
     {
         public string name;
         public string type;
+        public bool encrypted = false;
         public FileNode parent;
         public FileNode[] children;
 
@@ -54,6 +66,31 @@ public class TerminalManager : MonoBehaviour
         public FileNode GetSubFolder(string name)
         {
             return Array.Find(this.children, f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
+        }
+
+        public FileNode FindFileNode(string[] pathParts)
+        {
+            FileNode foundChild = null;
+            if (pathParts.Length < 1)
+            {
+                Debug.Log("invalid path given to FindFileNode");
+                return foundChild;
+            }
+
+            foundChild = Array.Find(this.children, f => (f.name.ToLower() == name.ToLower()));
+
+            if (pathParts.Length == 1)
+            {
+                return foundChild;
+            }
+
+            return foundChild.FindFileNode(pathParts[2..]);
+        }
+
+        public FileNode FindFileNode(string name)
+        {
+            string[] pathParts = name.Split("/");
+            return this.FindFileNode(pathParts);
         }
     }
 
@@ -148,12 +185,56 @@ public class TerminalManager : MonoBehaviour
                 ClearConsole();
                 break;
 
+            case "decrypt":
+                if (parts.Length < 2)
+                {
+                    TaskFunction("Decrypt", 0.25f);
+                }
+                else
+                {
+
+                }
+                break;
+
+            case "encrypt":
+                // should add a timer here
+                TaskFunction("Encrypt", 0.05f);
+                if (parts.Length == 2)
+                {
+                    EncryptFile(parts[1]);
+                }
+                else
+                {
+                    currentFolder.encrypted = true;
+                    Print("Current folder encrypted");
+                }
+                break;
+
+            case "transfer":
+                if (parts.Length < 2)
+                {
+                    TaskFunction("Transfer", 0.025f);
+                }
+                else
+                {
+
+                }
+                break;
+
             default:
                 Print("Unknown command");
                 break;
         }
 
         PrintPrompt();
+    }
+
+    void TaskFunction(string taskOperation, float fillUpSpeed)
+    {
+
+        popupText.text = taskOperation + "ing file...";
+        popupWindow.SetActive(true);
+        taskProgressBar.StartProgress(fillUpSpeed);
     }
 
     void ChangeDirectory(string folderName)
@@ -194,6 +275,26 @@ public class TerminalManager : MonoBehaviour
     void ClearConsole()
     {
         outputTxt.text = "";
+    }
+
+    void EncryptFile(string fileName)
+    {
+        // I WILL FIX THIS IF ELSE HELL LATER
+        FileNode foundFile = null;
+        FileNode searchParent = fileName[0] == '/' ? root : currentFolder;
+        string fileNameStripped = fileName;
+        if (fileName == "./") { foundFile = currentFolder; }
+        if (fileName.StartsWith("./") && fileName.Length > 2) { fileNameStripped = fileName[2..]; }
+        if (fileName[0] == '/') { fileNameStripped = fileName[1..]; }
+
+        if (foundFile == null)
+        {
+            foundFile = searchParent.FindFileNode(fileNameStripped);
+        }
+
+        foundFile.encrypted = true;
+
+        Debug.Log("found file " + foundFile.name + "and encrypted is " + foundFile.encrypted);
     }
 
     void HandleCommand(string input)
