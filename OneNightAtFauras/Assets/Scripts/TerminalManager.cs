@@ -1,0 +1,355 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+using static TaskManager;
+using static UnityEngine.InputSystem.HID.HID;
+
+public class TerminalManager : MonoBehaviour
+{
+    // Headers for Inspector assignment
+    [Header("UI")]
+    public TMP_InputField inputTxt;
+    public TMP_Text outputTxt;
+    public ScrollRect scrollRect;
+    public ProgressBar taskProgressBar;
+    public TMP_Text popupText;      // Text inside popup
+    public GameObject popupWindow;
+
+    public TaskManager taskManager;
+
+    public TextAsset fileJSON;
+
+    List<string> commandHistory = new List<string>();
+    int historyIndex = -1;
+
+    class Folder
+    {
+        public string folderName;
+        public Folder parent;
+        public List<Folder> subFolders = new List<Folder>();
+
+        public Folder(string name, Folder parentFolder = null)
+        {
+            folderName = name;
+            parent = parentFolder;
+        }
+
+        public Folder GetSubFolder(string name)
+        {
+            return subFolders.Find(f => f.folderName.ToLower() == name.ToLower());
+        }
+    }
+
+    [System.Serializable]
+    public class FileNode
+    {
+        public string name;
+        public string type;
+        public bool encrypted = false;
+        public FileNode parent;
+        public FileNode[] children;
+
+        public FileNode(string name, string type = "file")
+        {
+            this.name = name;
+            this.type = type;
+        }
+
+        public FileNode GetSubFolder(string name)
+        {
+            return Array.Find(this.children, f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
+        }
+
+        public FileNode FindFileNode(string[] pathParts)
+        {
+            Debug.Log("Searching in node: " + this.name + "; search term is " + pathParts[0]);
+            FileNode foundChild = null;
+            if (pathParts.Length < 1)
+            {
+                Debug.Log("invalid path given to FindFileNode");
+                return foundChild;
+            }
+
+            foundChild = Array.Find(this.children, f => (f.name.ToLower() == pathParts[0].ToLower()));
+
+            if (pathParts.Length == 1)
+            {
+                return foundChild;
+            }
+
+            return foundChild.FindFileNode(pathParts[1..]);
+        }
+
+        public FileNode FindFileNode(string name)
+        {
+            string[] pathParts = name.Split("/");
+            return this.FindFileNode(pathParts);
+        }
+    }
+
+
+    FileNode root;
+    FileNode currentFolder;
+
+    void Start()
+    {
+        BuildFileSystem();
+        currentFolder = root;
+
+        inputTxt.onSubmit.AddListener(HandleCommand);
+
+        Print("---Console Ready---");
+        PrintPrompt();
+    }
+
+    void Update()
+    {
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame)
+        {
+            if (commandHistory.Count == 0) return;
+
+            historyIndex--;
+            if (historyIndex < 0) historyIndex = 0;
+
+            inputTxt.text = commandHistory[historyIndex];
+            inputTxt.caretPosition = inputTxt.text.Length;
+        }
+
+        if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+        {
+            if (commandHistory.Count == 0) return;
+
+            historyIndex++;
+            if (historyIndex >= commandHistory.Count)
+            {
+                historyIndex = commandHistory.Count;
+                inputTxt.text = "";
+                return;
+            }
+
+            inputTxt.text = commandHistory[historyIndex];
+            inputTxt.caretPosition = inputTxt.text.Length;
+        }
+    }
+
+    void assignParentsToChildNodes(FileNode parent)
+    {
+        Debug.Log("Parent: " + parent.name);
+        foreach (FileNode childNode in parent.children)
+        {
+            childNode.parent = parent;
+            assignParentsToChildNodes(childNode);
+        }
+    }
+
+    void BuildFileSystem()
+    {
+        // parsed from JSON
+        FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
+        assignParentsToChildNodes(rootParsed);
+        root = rootParsed;
+        currentFolder = rootParsed;
+    }
+
+    void RunCommand(string input)
+    {
+        string[] parts = input.Split(' ');
+        string command = parts[0].ToLower();
+
+        switch (command)
+        {
+            case "cd":
+                if (parts.Length < 2)
+                {
+                    Print("Usage: cd foldername");
+                }
+                else
+                {
+                    ChangeDirectory(parts[1]);
+                }
+                break;
+
+            case "ls":
+                ListFolders();
+                break;
+
+            case "cls":
+            case "clear":
+                ClearConsole();
+                break;
+
+            case "encrypt":
+                // should add a timer here
+                TaskFunction("Encrypt", 0.05f);
+                if (parts.Length == 2)
+                {
+                    SetFileEncryption(parts[1], true);
+                    Print("File " + parts[1] + " encrypted");
+                }
+                else
+                {
+                    currentFolder.encrypted = true;
+                    Print("Current folder encrypted");
+                }
+                break;
+
+            case "decrypt":
+                // should add a timer here
+                TaskFunction("Decrypt", 0.05f);
+                if (parts.Length == 2)
+                {
+                    SetFileEncryption(parts[1], false);
+                }
+                else
+                {
+                    currentFolder.encrypted = false;
+                    Print("Current folder decrypted");
+                }
+                break;
+
+            case "transfer":
+                if (parts.Length < 2)
+                {
+                    TaskFunction("Transfer", 0.025f);
+                }
+                else
+                {
+
+                }
+                break;
+
+            default:
+                Print("Unknown command");
+                break;
+        }
+
+        PrintPrompt();
+    }
+
+    void TaskFunction(string taskOperation, float fillUpSpeed)
+    {
+
+        popupText.text = taskOperation + "ing file...";
+        popupWindow.SetActive(true);
+        taskProgressBar.StartProgress(fillUpSpeed);
+    }
+
+    void ChangeDirectory(string folderName)
+    {
+        if (folderName == "..")
+        {
+            if (currentFolder.parent != null)
+                currentFolder = currentFolder.parent;
+            return;
+        }
+
+        FileNode target = currentFolder.GetSubFolder(folderName);
+
+        if (target != null)
+        {
+            currentFolder = target;
+        }
+        else
+        {
+            Print("Directory not found");
+        }
+    }
+
+    void ListFolders()
+    {
+        if (currentFolder.children.Length == 0)
+        {
+            Print("(empty)");
+            return;
+        }
+
+        foreach (FileNode f in currentFolder.children)
+        {
+            Print(f.name);
+        }
+    }
+
+    void ClearConsole()
+    {
+        outputTxt.text = "";
+    }
+
+    void SetFileEncryption(string fileName, bool encrypted)
+    {
+        // I WILL FIX THIS IF ELSE HELL LATER
+        FileNode foundFile = null;
+        FileNode searchParent = fileName[0] == '/' ? root : currentFolder;
+        string fileNameStripped = fileName;
+        if (fileName == "./") { foundFile = currentFolder; }
+        if (fileName.StartsWith("./") && fileName.Length > 2) { fileNameStripped = fileName[2..]; }
+        if (fileName[0] == '/') { fileNameStripped = fileName[1..]; }
+
+        if (foundFile == null)
+        {
+            foundFile = searchParent.FindFileNode(fileNameStripped);
+        }
+
+        Debug.Log("foundFile " + foundFile.name);
+        foundFile.encrypted = encrypted;
+
+        // find task with file name of file
+        Task foundTask = taskManager.searchTask(encrypted ? "encrypt" : "decrypt", foundFile.name);
+
+        taskManager.completeTask(foundTask);
+
+        Debug.Log("found file " + foundFile.name + "and encrypted is " + foundFile.encrypted);
+    }
+
+    void HandleCommand(string input)
+    {
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            PrintPrompt();
+            return;
+        }
+
+        Print(GetCurrentPath() + " > " + input);
+
+        commandHistory.Add(input);
+        historyIndex = commandHistory.Count;
+
+        RunCommand(input);
+
+        inputTxt.text = "";
+        inputTxt.ActivateInputField();
+    }
+
+    string GetCurrentPath()
+    {
+        FileNode temp = currentFolder;
+        string path = "";
+
+        while (temp != null)
+        {
+            path = "/" + temp.name + path;
+            temp = temp.parent;
+        }
+
+        return path;
+    }
+
+    void PrintPrompt()
+    {
+        Print(GetCurrentPath() + " >");
+    }
+
+    void Print(string message)
+    {
+        outputTxt.text += "\n" + message;
+
+        Canvas.ForceUpdateCanvases();
+
+        // scrollRect.verticalNormalizedPosition = 0f;
+    }
+}
