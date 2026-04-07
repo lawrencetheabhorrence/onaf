@@ -346,7 +346,7 @@ public class TerminalManager : MonoBehaviour
 
     void Print(string message)
     {
-        outputTxt.text += "\n" + message;
+        outputTxt.text += message + "\n";
 
         Canvas.ForceUpdateCanvases();
 
