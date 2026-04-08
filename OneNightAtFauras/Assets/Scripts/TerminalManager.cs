@@ -101,6 +101,26 @@ public class TerminalManager : MonoBehaviour
     FileNode root;
     FileNode currentFolder;
 
+    // Function for checking if valid encryption/decryption
+    FileNode GetFileNode(string fileName)
+{
+    FileNode foundFile = null;
+    FileNode searchParent = fileName[0] == '/' ? root : currentFolder;
+    string fileNameStripped = fileName;
+
+    if (fileName == "./") return currentFolder;
+
+    if (fileName.StartsWith("./") && fileName.Length > 2)
+        fileNameStripped = fileName[2..];
+
+    if (fileName[0] == '/')
+        fileNameStripped = fileName[1..];
+
+    foundFile = searchParent.FindFileNode(fileNameStripped);
+
+    return foundFile;
+}
+
     void Start()
     {
         BuildFileSystem();
@@ -193,6 +213,21 @@ public class TerminalManager : MonoBehaviour
                 {
                     string fileName = parts[1];
 
+                    // Ensures file exists.
+                    FileNode file = GetFileNode(fileName);
+                    if (file == null)
+                    {
+                        Print("File not found");
+                        break;
+                    }
+                    // Ensures file is meant to be decrypted.
+                    Task foundTask = taskManager.searchTask("encrypt", file.name);
+                    if (foundTask == null)
+                    {
+                        Print("This file is not part of any encrypt task");
+                        break;
+                    }
+
                     TaskFunction("Encrypt", 0.05f, () =>
                     {
                         SetFileEncryption(fileName, true);
@@ -213,6 +248,21 @@ public class TerminalManager : MonoBehaviour
                 if (parts.Length == 2)
                 {
                     string fileName = parts[1];
+
+                    // Ensures file exists.
+                    FileNode file = GetFileNode(fileName);
+                    if (file == null)
+                    {
+                        Print("File not found");
+                        break;
+                    }
+                    // Ensures file is meant to be decrypted.
+                    Task foundTask = taskManager.searchTask("decrypt", file.name);
+                    if (foundTask == null)
+                    {
+                        Print("This file is not part of any decrypt task");
+                        break;
+                    }
 
                     TaskFunction("Decrypt", 0.05f, () =>
                     {
