@@ -25,12 +25,13 @@ public class TerminalManager : MonoBehaviour
     public Transform uiParent;           // where it spawns (Canvas)
 
     public TaskManager taskManager;
+    public TaskRunner taskRunner;
 
     public TextAsset fileJSON;
 
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
-    System.Action pendingAction;
+    string SavePath => Application.persistentDataPath + "/files_save.json";
 
     class Folder
     {
@@ -174,11 +175,25 @@ public class TerminalManager : MonoBehaviour
 
     void BuildFileSystem()
     {
-        // parsed from JSON
-        FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
-        assignParentsToChildNodes(rootParsed);
-        root = rootParsed;
-        currentFolder = rootParsed;
+        // // parsed from JSON
+        // FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
+        // assignParentsToChildNodes(rootParsed);
+        // root = rootParsed;
+        // currentFolder = rootParsed;
+        if (System.IO.File.Exists(SavePath))
+        {
+            // Load saved file
+            string json = System.IO.File.ReadAllText(SavePath);
+            root = JsonUtility.FromJson<FileNode>(json);
+        }
+        else
+        {
+            // Load template (first time only)
+            root = JsonUtility.FromJson<FileNode>(fileJSON.text);
+        }
+
+        assignParentsToChildNodes(root);
+        currentFolder = root;
     }
 
     void RunCommand(string input)
@@ -301,7 +316,29 @@ public class TerminalManager : MonoBehaviour
 
     void TaskFunction(string taskOperation, float fillUpSpeed, System.Action onComplete)
     {
-        StartCoroutine(TaskRoutine(taskOperation, fillUpSpeed, onComplete));
+        // StartCoroutine(TaskRoutine(taskOperation, fillUpSpeed, onComplete));
+        // TaskRunner.Instance.RunTask(fillUpSpeed, onComplete);
+
+        // SPAWN UI FIRST
+        GameObject instance = Instantiate(progressBarPrefab, uiParent);
+
+        ProgressBar pb = instance.GetComponent<ProgressBar>();
+
+        TMP_Text text = pb.ProgressBarText;
+        text.text = taskOperation + "ing file...";
+
+        // start visual animation
+        pb.StartProgress(fillUpSpeed);
+
+        // ⚙ run actual logic in background
+        TaskRunner.Instance.RunTask(fillUpSpeed, () =>
+        {
+            onComplete?.Invoke();
+
+            // optional: close UI after logic completes
+            if (instance != null)
+                Destroy(instance, 1.5f);
+        });
     }
 
     IEnumerator TaskRoutine(string taskOperation, float fillUpSpeed, System.Action onComplete)
@@ -319,7 +356,8 @@ public class TerminalManager : MonoBehaviour
         pb.StartProgress(fillUpSpeed);
 
         // Wait until finished
-        yield return new WaitUntil(() => pb.finished);
+        // yield return new WaitUntil(() => pb.finished);
+        yield return new WaitForSeconds(10f);
 
         // Execute action AFTER progress
         onComplete?.Invoke();
