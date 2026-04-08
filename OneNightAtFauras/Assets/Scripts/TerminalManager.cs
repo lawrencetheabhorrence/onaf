@@ -17,9 +17,12 @@ public class TerminalManager : MonoBehaviour
     public TMP_InputField inputTxt;
     public TMP_Text outputTxt;
     public ScrollRect scrollRect;
-    public ProgressBar taskProgressBar;
-    public TMP_Text popupText;      // Text inside popup
-    public GameObject popupWindow;
+    // public ProgressBar taskProgressBar;
+    // public TMP_Text popupText;      // Text inside popup
+    // public GameObject popupWindow;
+    [Header("Progress Bar")]
+    public GameObject progressBarPrefab; // drag prefab here
+    public Transform uiParent;           // where it spawns (Canvas)
 
     public TaskManager taskManager;
 
@@ -103,8 +106,6 @@ public class TerminalManager : MonoBehaviour
         BuildFileSystem();
         currentFolder = root;
 
-        popupWindow.SetActive(false);
-
         inputTxt.onSubmit.AddListener(HandleCommand);
 
         Print("---Console Ready---");
@@ -138,12 +139,6 @@ public class TerminalManager : MonoBehaviour
 
             inputTxt.text = commandHistory[historyIndex];
             inputTxt.caretPosition = inputTxt.text.Length;
-        }
-
-            if (taskProgressBar.finished && pendingAction != null)
-        {
-            pendingAction.Invoke();
-            pendingAction = null;
         }
     }
 
@@ -256,13 +251,33 @@ public class TerminalManager : MonoBehaviour
 
     void TaskFunction(string taskOperation, float fillUpSpeed, System.Action onComplete)
     {
+        StartCoroutine(TaskRoutine(taskOperation, fillUpSpeed, onComplete));
+    }
 
-        popupText.text = taskOperation + "ing file...";
-        popupWindow.SetActive(true);
+    IEnumerator TaskRoutine(string taskOperation, float fillUpSpeed, System.Action onComplete)
+    {
+        // Create new instance
+        GameObject instance = Instantiate(progressBarPrefab, uiParent);
 
-        pendingAction = onComplete;     // store what to do after progress finish.
+        ProgressBar pb = instance.GetComponent<ProgressBar>();
 
-        taskProgressBar.StartProgress(fillUpSpeed);
+        // Get text from prefab
+        TMP_Text text = pb.ProgressBarText;
+        text.text = taskOperation + "ing file...";
+
+        // Start progress
+        pb.StartProgress(fillUpSpeed);
+
+        // Wait until finished
+        yield return new WaitUntil(() => pb.finished);
+
+        // Execute action AFTER progress
+        onComplete?.Invoke();
+
+        // Wait a bit before destroying (so user sees "finished")
+        yield return new WaitForSeconds(2f);
+
+        Destroy(instance); // CLEANUP
     }
 
     void ChangeDirectory(string folderName)

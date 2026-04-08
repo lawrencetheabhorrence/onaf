@@ -40,7 +40,10 @@ public class ProgressBar : MonoBehaviour
 
     public void StartProgress(float givenFillSpeed)
     {
-        slider.value = 0;
+        StopAllCoroutines(); // prevents leftover ClosePopup()
+        slider.interactable = true; // reset greyed-out state
+        slider.value = 0f;
+
         fillSpeed = givenFillSpeed;
         targetProgress = 1f;
         finished = false;
@@ -49,6 +52,14 @@ public class ProgressBar : MonoBehaviour
     IEnumerator ClosePopup()
     {
         yield return new WaitForSeconds(2f);
+
         popupWindow.SetActive(false);
+
+        // RESET AFTER FINISH
+        slider.value = 0f;
+        targetProgress = 0f;
+        finished = false;
+
+        slider.interactable = true; // VERY IMPORTANT
     }
 }
