@@ -27,6 +27,7 @@ public class TerminalManager : MonoBehaviour
 
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
+    System.Action pendingAction;
 
     class Folder
     {
@@ -102,6 +103,8 @@ public class TerminalManager : MonoBehaviour
         BuildFileSystem();
         currentFolder = root;
 
+        popupWindow.SetActive(false);
+
         inputTxt.onSubmit.AddListener(HandleCommand);
 
         Print("---Console Ready---");
@@ -135,6 +138,12 @@ public class TerminalManager : MonoBehaviour
 
             inputTxt.text = commandHistory[historyIndex];
             inputTxt.caretPosition = inputTxt.text.Length;
+        }
+
+            if (taskProgressBar.finished && pendingAction != null)
+        {
+            pendingAction.Invoke();
+            pendingAction = null;
         }
     }
 
@@ -185,44 +194,57 @@ public class TerminalManager : MonoBehaviour
                 break;
 
             case "encrypt":
-                // should add a timer here
-                TaskFunction("Encrypt", 0.05f);
                 if (parts.Length == 2)
                 {
-                    SetFileEncryption(parts[1], true);
-                    Print("File " + parts[1] + " encrypted");
+                    string fileName = parts[1];
+
+                    TaskFunction("Encrypt", 0.05f, () =>
+                    {
+                        SetFileEncryption(fileName, true);
+                        Print("File " + fileName + " encrypted");
+                    });
                 }
                 else
                 {
-                    currentFolder.encrypted = true;
-                    Print("Current folder encrypted");
+                    TaskFunction("Encrypt", 0.05f, () =>
+                    {
+                        currentFolder.encrypted = true;
+                        Print("Current folder encrypted");
+                    });
                 }
                 break;
 
             case "decrypt":
-                // should add a timer here
-                TaskFunction("Decrypt", 0.05f);
                 if (parts.Length == 2)
                 {
-                    SetFileEncryption(parts[1], false);
+                    string fileName = parts[1];
+
+                    TaskFunction("Decrypt", 0.05f, () =>
+                    {
+                        SetFileEncryption(fileName, false);
+                        Print("File " + fileName + " decrypted");
+                    });
                 }
                 else
                 {
-                    currentFolder.encrypted = false;
-                    Print("Current folder decrypted");
+                    TaskFunction("Decrypt", 0.05f, () =>
+                    {
+                        currentFolder.encrypted = false;
+                        Print("Current folder decrypted");
+                    });
                 }
                 break;
 
-            case "transfer":
-                if (parts.Length < 2)
-                {
-                    TaskFunction("Transfer", 0.025f);
-                }
-                else
-                {
+            // case "transfer":
+            //     if (parts.Length < 2)
+            //     {
+            //         TaskFunction("Transfer", 0.025f);
+            //     }
+            //     else
+            //     {
 
-                }
-                break;
+            //     }
+            //     break;
 
             default:
                 Print("Unknown command");
@@ -232,11 +254,14 @@ public class TerminalManager : MonoBehaviour
         PrintPrompt();
     }
 
-    void TaskFunction(string taskOperation, float fillUpSpeed)
+    void TaskFunction(string taskOperation, float fillUpSpeed, System.Action onComplete)
     {
 
         popupText.text = taskOperation + "ing file...";
         popupWindow.SetActive(true);
+
+        pendingAction = onComplete;     // store what to do after progress finish.
+
         taskProgressBar.StartProgress(fillUpSpeed);
     }
 
