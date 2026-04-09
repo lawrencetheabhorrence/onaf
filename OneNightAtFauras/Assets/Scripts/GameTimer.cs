@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class GameTimer : MonoBehaviour
 {
     public bool timerOn;
-    public float timeRemaining;
+    public float timeRemaining = 0;
     public TextMeshProUGUI timerText;
 
     void Start()
@@ -15,11 +15,13 @@ public class GameTimer : MonoBehaviour
         {
             timeRemaining = PlayerPrefs.GetFloat("timeValue");
         }
+
     }
 
     void Update()
     {
-        if(timeRemaining >= 0 && timerOn)
+
+        if (timeRemaining >= 0 && timerOn)
         {
             timeRemaining += Time.deltaTime;
             PlayerPrefs.SetFloat("timeValue", timeRemaining);
@@ -47,5 +49,15 @@ public class GameTimer : MonoBehaviour
     public void switchToLaptop()
     {
         SceneManager.LoadScene("Laptop");
+    }
+
+    public void ResetTimer()
+    {
+        PlayerPrefs.DeleteKey("timeValue");
+    }
+
+    public void OnApplicationQuit()
+    {
+        ResetTimer();
     }
 }
