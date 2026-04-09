@@ -2974,6 +2974,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskManager
   taskOutput: {fileID: 886829648}
   taskJSON: {fileID: 4900000, guid: d902fa5296d24576c91b3ef7f849aecf, type: 3}
+  taskSavedJSON: {fileID: 4900000, guid: 5743db7a639d4117a9b05524fa2cb177, type: 3}
 --- !u!1 &1606300478
 GameObject:
   m_ObjectHideFlags: 0
