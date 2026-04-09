@@ -12,7 +12,7 @@ public class ProgressBar : MonoBehaviour
     public TMP_Text ProgressBarText;
     public GameObject popupWindow;
 
-    public bool finished = false;
+    public bool finished = true;
 
     void Awake()
     {
@@ -21,7 +21,7 @@ public class ProgressBar : MonoBehaviour
 
     void Start()
     {
-
+        finished = true;
     }
     void Update()
     {

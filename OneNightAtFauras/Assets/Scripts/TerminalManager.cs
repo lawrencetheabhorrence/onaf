@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -52,23 +53,28 @@ public class TerminalManager : MonoBehaviour
         public string name;
         public string type;
         public bool encrypted = false;
+        [SerializeReference]
+        public List<FileNode> children;
+        [SerializeReference]
         public FileNode parent;
-        public FileNode[] children;
 
         public FileNode(string name, string type = "file")
         {
             this.name = name;
             this.type = type;
+            this.children = new List<FileNode>();
+            this.parent = null;
         }
 
         public FileNode GetSubFolder(string name)
         {
-            return Array.Find(this.children, f => ((f.name.ToLower() == name.ToLower()) && (f.type == "folder")));
+            return children.Find( f => ((string.Equals(f.name.ToLower(), name.ToLower(),
+                StringComparison.Ordinal)) && (f.type == "folder")));
         }
 
         public FileNode FindFileNode(string[] pathParts)
         {
-            Debug.Log("Searching in node: " + this.name + "; search term is " + pathParts[0]);
+            Debug.Log("Searching in node: " + name + "; search term is " + pathParts[0]);
             FileNode foundChild = null;
             if (pathParts.Length < 1)
             {
@@ -76,7 +82,7 @@ public class TerminalManager : MonoBehaviour
                 return foundChild;
             }
 
-            foundChild = Array.Find(this.children, f => (f.name.ToLower() == pathParts[0].ToLower()));
+            foundChild = children.Find(f => (f.name.ToLower() == pathParts[0].ToLower()));
 
             if (pathParts.Length == 1)
             {
@@ -186,30 +192,45 @@ public class TerminalManager : MonoBehaviour
 
             case "encrypt":
                 // should add a timer here
-                TaskFunction("Encrypt", 0.05f);
-                if (parts.Length == 2)
+                Debug.Log("task finished: " + taskProgressBar.finished);
+                if (!taskProgressBar.finished)
                 {
-                    SetFileEncryption(parts[1], true);
-                    Print("File " + parts[1] + " encrypted");
-                }
-                else
+                    Debug.Log("Cannot encrypt while encrypt/decrypt in progress");
+                } else
                 {
-                    currentFolder.encrypted = true;
-                    Print("Current folder encrypted");
+                    TaskFunction("Encrypt", -1.05f);
+                    if (parts.Length == 1)
+                    {
+                        SetFileEncryption(parts[0], true);
+                        Print("File " + parts[0] + " encrypted");
+                    }
+                    else
+                    {
+                        currentFolder.encrypted = true;
+                        Print("Current folder encrypted");
+                    }
                 }
+                
                 break;
 
             case "decrypt":
                 // should add a timer here
-                TaskFunction("Decrypt", 0.05f);
-                if (parts.Length == 2)
+                if (!taskProgressBar.finished)
                 {
-                    SetFileEncryption(parts[1], false);
+                    Debug.Log("Cannot decrypt while encrypt/decrypt in progress");
                 }
                 else
                 {
-                    currentFolder.encrypted = false;
-                    Print("Current folder decrypted");
+                    TaskFunction("Decrypt", 0.05f);
+                    if (parts.Length == 2)
+                    {
+                        SetFileEncryption(parts[1], false);
+                    }
+                    else
+                    {
+                        currentFolder.encrypted = false;
+                        Print("Current folder decrypted");
+                    }
                 }
                 break;
 
@@ -263,7 +284,7 @@ public class TerminalManager : MonoBehaviour
 
     void ListFolders()
     {
-        if (currentFolder.children.Length == 0)
+        if (currentFolder.children.Count == 0)
         {
             Print("(empty)");
             return;
