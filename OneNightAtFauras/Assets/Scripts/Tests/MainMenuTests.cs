@@ -31,4 +31,10 @@ public class MainMenuTests
         Assert.That(SceneManager.GetActiveScene().name == "MainRoom", "Does not go to MainRoom Scene. Current Scene is: " + SceneManager.GetActiveScene().name);
     }
     
+    [UnityTearDown]
+    public IEnumerator TearDown()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        yield return SceneManager.UnloadSceneAsync(scene);
+    }
 }
