@@ -5,6 +5,15 @@ public class GoBackToOffice : MonoBehaviour
 {
     public void GoToOffice()
     {
-        SceneManager.LoadScene("MainRoom");
+        GameObject[] all = Resources.FindObjectsOfTypeAll<GameObject>();
+        foreach (GameObject go in all)
+        {
+            if (go.name == "Backdrop")
+            {
+                go.SetActive(true);
+                break;
+            }
+        }
+        SceneManager.UnloadSceneAsync("Laptop");
     }
 }
