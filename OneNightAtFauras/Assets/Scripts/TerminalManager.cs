@@ -111,6 +111,10 @@ public class TerminalManager : MonoBehaviour
         currentFolder = root;
 
         inputTxt.onSubmit.AddListener(HandleCommand);
+        taskProgressBar.finishedEvent.AddListener(() =>
+        {
+            if (waitingAction != null) waitingAction.Invoke();
+        });
 
         Print("---Console Ready---");
         PrintPrompt();
@@ -222,8 +226,6 @@ public class TerminalManager : MonoBehaviour
                 break;
 
             case "encrypt":
-                // should add a timer here
-                Debug.Log("task finished: " + taskProgressBar.finished);
                 if (!taskProgressBar.finished)
                 {
                     Debug.Log("Cannot encrypt while encrypt/decrypt in progress");

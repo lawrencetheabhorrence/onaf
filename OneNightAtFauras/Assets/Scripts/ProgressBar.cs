@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
+using UnityEngine.Events;
 
 public class ProgressBar : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class ProgressBar : MonoBehaviour
     public GameObject popupWindow;
 
     public bool finished = true;
+    public UnityEvent finishedEvent = new UnityEvent();
 
     void Awake()
     {
@@ -33,6 +35,7 @@ public class ProgressBar : MonoBehaviour
         if (!finished && slider.value >= 1f)
         {
             finished = true;
+            finishedEvent.Invoke();
             ProgressBarText.text = "Task finished...";
             StartCoroutine(ClosePopup());
         }
