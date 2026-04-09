@@ -94,8 +94,8 @@ public class LaptopTests
         yield return null;
         
         Scene scene =  SceneManager.GetActiveScene();
-        Assert.IsFalse(scene.name == "Laptop", "Still inside Laptop");
-        Assert.IsTrue(scene.name == "MainRoom", "Not inside the office");
+        Assert.That(scene.name != "Laptop", "Still inside Laptop");
+        Assert.That(scene.name == "MainRoom", "Not inside the office");
     }
 
     [UnityTearDown]
