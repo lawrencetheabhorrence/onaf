@@ -26,6 +26,8 @@ public class TerminalManager : MonoBehaviour
 
     public TextAsset fileJSON;
 
+    private Action waitingAction = null;
+
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
 
@@ -116,6 +118,7 @@ public class TerminalManager : MonoBehaviour
 
     void Update()
     {
+        inputTxt.enabled = taskProgressBar.finished;
         if (Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
             if (commandHistory.Count == 0) return;
@@ -163,6 +166,34 @@ public class TerminalManager : MonoBehaviour
         currentFolder = rootParsed;
     }
 
+    void EncryptFiles(string[] parts)
+    {
+        if (parts.Length == 1)
+        {
+            SetFileEncryption(parts[0], true);
+            Print("File " + parts[0] + " encrypted");
+        }
+        else
+        {
+            currentFolder.encrypted = true;
+            Print("Current folder encrypted");
+        }
+    }
+
+    void DecryptFiles(string[] parts)
+    {
+        
+        if (parts.Length == 2)
+        {
+            SetFileEncryption(parts[1], false);
+        }
+        else
+        {
+            currentFolder.encrypted = false;
+            Print("Current folder decrypted");
+        }
+    }
+
     void RunCommand(string input)
     {
         string[] parts = input.Split(' ');
@@ -198,17 +229,8 @@ public class TerminalManager : MonoBehaviour
                     Debug.Log("Cannot encrypt while encrypt/decrypt in progress");
                 } else
                 {
-                    TaskFunction("Encrypt", -1.05f);
-                    if (parts.Length == 1)
-                    {
-                        SetFileEncryption(parts[0], true);
-                        Print("File " + parts[0] + " encrypted");
-                    }
-                    else
-                    {
-                        currentFolder.encrypted = true;
-                        Print("Current folder encrypted");
-                    }
+                    TaskFunction("Encrypt", 0.05f);
+                    waitingAction = () => { EncryptFiles(parts); };
                 }
                 
                 break;
@@ -222,15 +244,8 @@ public class TerminalManager : MonoBehaviour
                 else
                 {
                     TaskFunction("Decrypt", 0.05f);
-                    if (parts.Length == 2)
-                    {
-                        SetFileEncryption(parts[1], false);
-                    }
-                    else
-                    {
-                        currentFolder.encrypted = false;
-                        Print("Current folder decrypted");
-                    }
+                    // will be executed when done
+                    waitingAction = () => { DecryptFiles(parts); };
                 }
                 break;
 
