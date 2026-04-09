@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.Build.Content;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,7 @@ public class GameTimer : MonoBehaviour
     public bool timerOn;
     public float timeRemaining = 0;
     public TextMeshProUGUI timerText;
+    public int hour;
 
     void Start()
     {
@@ -36,10 +38,13 @@ public class GameTimer : MonoBehaviour
     void updateTimer(float timer)
     {
         timer += 1;
-        float min = Mathf.FloorToInt(timer / 60);
-        float sec = Mathf.FloorToInt(timer % 60);
-
-        timerText.text = string.Format("{00} : {1:00} AM", min, sec);
+        
+        hour = Mathf.FloorToInt(timer / 2 ); //divsor is amount of seconds for each in-game hour
+        if (hour == 0)
+        {
+            hour = 12;
+        }
+        timerText.text = string.Format("{00} AM", hour );
     }
 
     public void switchToMainRoom()
@@ -59,5 +64,13 @@ public class GameTimer : MonoBehaviour
     public void OnApplicationQuit()
     {
         ResetTimer();
+    }
+
+    public void CheckLosingConditions()
+    {
+        if (hour >= 6)
+        {
+            SceneManager.LoadScene("GameOver");
+        }
     }
 }
