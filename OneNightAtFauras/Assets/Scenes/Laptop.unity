@@ -3859,7 +3859,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 99.8, y: 34.7}
+  m_AnchoredPosition: {x: 94.6, y: 26.9}
   m_SizeDelta: {x: 112.6322, y: 63.35559}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1540260829
@@ -3940,6 +3940,7 @@ MonoBehaviour:
   timerOn: 1
   timeRemaining: 0
   timerText: {fileID: 999679035}
+  hour: 0
 --- !u!1 &1580080312
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEditor.Build.Content;
 using UnityEngine;
@@ -9,6 +10,8 @@ public class GameTimer : MonoBehaviour
     public float timeRemaining = 0;
     public TextMeshProUGUI timerText;
     public int hour;
+    public TaskManager taskManager;
+
 
     void Start()
     {
@@ -17,12 +20,18 @@ public class GameTimer : MonoBehaviour
         {
             timeRemaining = PlayerPrefs.GetFloat("timeValue");
         }
-
+        taskManager = FindObjectOfType<TaskManager>(); //as far as I'm aware, TaskManager is only created when you open the laptop / go to Laptop scene
+        
     }
 
     void Update()
     {
-
+        if (taskManager != null)
+        {
+            {
+                Debug.Log("Found one!");
+            }
+        }
         if (timeRemaining >= 0 && timerOn)
         {
             timeRemaining += Time.deltaTime;
@@ -33,18 +42,24 @@ public class GameTimer : MonoBehaviour
         {
             timerOn = false;
         }
+        CheckLosingConditions();
+        CheckWinningConditions();
     }
 
     void updateTimer(float timer)
     {
         timer += 1;
-        
-        hour = Mathf.FloorToInt(timer / 2 ); //divsor is amount of seconds for each in-game hour
+        hour = Mathf.FloorToInt(timer / 85);
+
         if (hour == 0)
         {
             hour = 12;
         }
-        timerText.text = string.Format("{00} AM", hour );
+
+        if (timerText != null)
+        {
+            timerText.text = hour + " AM";
+        }
     }
 
     public void switchToMainRoom()
@@ -68,9 +83,24 @@ public class GameTimer : MonoBehaviour
 
     public void CheckLosingConditions()
     {
-        if (hour >= 6)
+        if (hour == 6)
         {
+            timerOn = false;
+            Debug.Log("You've ran out of time!");
             SceneManager.LoadScene("GameOver");
         }
     }
+
+    public void CheckWinningConditions()
+    {
+        if (taskManager != null &&
+            taskManager.taskList != null &&
+            taskManager.taskList.tasks != null &&
+            taskManager.taskList.tasks.Count == 0)
+        {
+            Debug.Log("You won!");
+            SceneManager.LoadScene("GameOver");
+        }
+    }
+
 }
