@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GuardAI : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class GuardAI : MonoBehaviour
     public GameObject guardSpriteLeft;
     public GameObject guardSpriteRight;
 
+    private HideButton hideButton;
+
     void Start()
     {
         DontDestroyOnLoad(gameObject);
@@ -29,6 +32,9 @@ public class GuardAI : MonoBehaviour
     {
         timer -= Time.deltaTime;
 
+        if (hideButton == null)
+            hideButton = FindObjectOfType<HideButton>();
+
         switch (currentState)
         {
             case GuardState.Inactive:
@@ -40,7 +46,10 @@ public class GuardAI : MonoBehaviour
                 break;
 
             case GuardState.AtDoor:
-                if (timer <= 0) Despawn();
+                if (hideButton != null && !hideButton.isHiding)
+                    TriggerGameOver();
+                else if (timer <= 0)
+                    Despawn();
                 break;
         }
     }
@@ -79,5 +88,15 @@ public class GuardAI : MonoBehaviour
         guardSpriteRight.SetActive(false);
         Debug.Log("Guard despawned.");
         StartInactive();
+    }
+
+    void TriggerGameOver()
+    {
+        Debug.Log("Game Over! Player was caught!");
+        guardSpriteLeft.SetActive(false);
+        guardSpriteRight.SetActive(false);
+        currentState = GuardState.Inactive;
+        Destroy(gameObject);
+        SceneManager.LoadScene("GameOver");
     }
 }
