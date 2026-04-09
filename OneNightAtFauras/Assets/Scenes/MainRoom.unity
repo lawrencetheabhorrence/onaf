@@ -1505,10 +1505,9 @@ MonoBehaviour:
   maxSpawnDelay: 7
   timeOnCamera: 6
   timeAtDoor: 7
+  isLeftDoor: 0
   guardSpriteLeft: {fileID: 1311575212}
   guardSpriteRight: {fileID: 2110808759}
-  guardCameraLeft: {fileID: 0}
-  guardCameraRight: {fileID: 0}
 --- !u!4 &920923092
 Transform:
   m_ObjectHideFlags: 0
@@ -2530,7 +2529,7 @@ Transform:
   m_GameObject: {fileID: 1311575212}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.084, y: 0, z: 0}
+  m_LocalPosition: {x: -0.084, y: 0, z: -0.9}
   m_LocalScale: {x: 0.09, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3567,7 +3566,7 @@ Transform:
   m_GameObject: {fileID: 2110808759}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.089, y: 0, z: 0}
+  m_LocalPosition: {x: 0.089, y: 0, z: -0.9}
   m_LocalScale: {x: 0.09, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

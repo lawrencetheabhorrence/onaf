@@ -12,12 +12,10 @@ public class GuardAI : MonoBehaviour
     public float timeAtDoor = 7f;
 
     private float timer;
-    private bool isLeftDoor;
+    public bool isLeftDoor;
 
     public GameObject guardSpriteLeft;
     public GameObject guardSpriteRight;
-    public GameObject guardCameraLeft;
-    public GameObject guardCameraRight;
 
     void Start()
     {
@@ -59,18 +57,6 @@ public class GuardAI : MonoBehaviour
     {
         currentState = GuardState.OnCamera;
         timer = timeOnCamera;
-
-        if (guardCameraLeft == null) guardCameraLeft = GameObject.Find("CameraLeft_NoGuard");
-        if (guardCameraRight == null) guardCameraRight = GameObject.Find("CameraRight_NoGuard");
-
-        Debug.Log("CameraLeft found: " + (guardCameraLeft != null));
-        Debug.Log("CameraRight found: " + (guardCameraRight != null));
-
-        if (isLeftDoor && guardCameraLeft != null)
-            guardCameraLeft.SetActive(true);
-        else if (guardCameraRight != null)
-            guardCameraRight.SetActive(true);
-
         Debug.Log("Guard on camera! " + (isLeftDoor ? "Left Door" : "Right Door"));
     }
 
@@ -91,8 +77,6 @@ public class GuardAI : MonoBehaviour
     {
         guardSpriteLeft.SetActive(false);
         guardSpriteRight.SetActive(false);
-        if (guardCameraLeft != null) guardCameraLeft.SetActive(false);
-        if (guardCameraRight != null) guardCameraRight.SetActive(false);
         Debug.Log("Guard despawned.");
         StartInactive();
     }
