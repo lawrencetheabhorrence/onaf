@@ -17,16 +17,21 @@ public class TerminalManager : MonoBehaviour
     public TMP_InputField inputTxt;
     public TMP_Text outputTxt;
     public ScrollRect scrollRect;
-    public ProgressBar taskProgressBar;
-    public TMP_Text popupText;      // Text inside popup
-    public GameObject popupWindow;
+    // public ProgressBar taskProgressBar;
+    // public TMP_Text popupText;      // Text inside popup
+    // public GameObject popupWindow;
+    [Header("Progress Bar")]
+    public GameObject progressBarPrefab; // drag prefab here
+    public Transform uiParent;           // where it spawns (Canvas)
 
     public TaskManager taskManager;
+    public TaskRunner taskRunner;
 
     public TextAsset fileJSON;
 
     List<string> commandHistory = new List<string>();
     int historyIndex = -1;
+    string SavePath => Application.persistentDataPath + "/files_save.json";
 
     class Folder
     {
@@ -97,6 +102,26 @@ public class TerminalManager : MonoBehaviour
     FileNode root;
     FileNode currentFolder;
 
+    // Function for checking if valid encryption/decryption
+    FileNode GetFileNode(string fileName)
+{
+    FileNode foundFile = null;
+    FileNode searchParent = fileName[0] == '/' ? root : currentFolder;
+    string fileNameStripped = fileName;
+
+    if (fileName == "./") return currentFolder;
+
+    if (fileName.StartsWith("./") && fileName.Length > 2)
+        fileNameStripped = fileName[2..];
+
+    if (fileName[0] == '/')
+        fileNameStripped = fileName[1..];
+
+    foundFile = searchParent.FindFileNode(fileNameStripped);
+
+    return foundFile;
+}
+
     void Start()
     {
         BuildFileSystem();
@@ -150,11 +175,25 @@ public class TerminalManager : MonoBehaviour
 
     void BuildFileSystem()
     {
-        // parsed from JSON
-        FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
-        assignParentsToChildNodes(rootParsed);
-        root = rootParsed;
-        currentFolder = rootParsed;
+        // // parsed from JSON
+        // FileNode rootParsed = JsonUtility.FromJson<FileNode>(fileJSON.text);
+        // assignParentsToChildNodes(rootParsed);
+        // root = rootParsed;
+        // currentFolder = rootParsed;
+        if (System.IO.File.Exists(SavePath))
+        {
+            // Load saved file
+            string json = System.IO.File.ReadAllText(SavePath);
+            root = JsonUtility.FromJson<FileNode>(json);
+        }
+        else
+        {
+            // Load template (first time only)
+            root = JsonUtility.FromJson<FileNode>(fileJSON.text);
+        }
+
+        assignParentsToChildNodes(root);
+        currentFolder = root;
     }
 
     void RunCommand(string input)
@@ -185,44 +224,87 @@ public class TerminalManager : MonoBehaviour
                 break;
 
             case "encrypt":
-                // should add a timer here
-                TaskFunction("Encrypt", 0.05f);
                 if (parts.Length == 2)
                 {
-                    SetFileEncryption(parts[1], true);
-                    Print("File " + parts[1] + " encrypted");
+                    string fileName = parts[1];
+
+                    // Ensures file exists.
+                    FileNode file = GetFileNode(fileName);
+                    if (file == null)
+                    {
+                        Print("File not found");
+                        break;
+                    }
+                    // Ensures file is meant to be decrypted.
+                    Task foundTask = taskManager.searchTask("encrypt", file.name);
+                    if (foundTask == null)
+                    {
+                        Print("This file is not part of any encrypt task");
+                        break;
+                    }
+
+                    TaskFunction("Encrypt", 0.05f, () =>
+                    {
+                        SetFileEncryption(fileName, true);
+                        Print("File " + fileName + " encrypted");
+                    });
                 }
                 else
                 {
-                    currentFolder.encrypted = true;
-                    Print("Current folder encrypted");
+                    TaskFunction("Encrypt", 0.05f, () =>
+                    {
+                        currentFolder.encrypted = true;
+                        Print("Current folder encrypted");
+                    });
                 }
                 break;
 
             case "decrypt":
-                // should add a timer here
-                TaskFunction("Decrypt", 0.05f);
                 if (parts.Length == 2)
                 {
-                    SetFileEncryption(parts[1], false);
+                    string fileName = parts[1];
+
+                    // Ensures file exists.
+                    FileNode file = GetFileNode(fileName);
+                    if (file == null)
+                    {
+                        Print("File not found");
+                        break;
+                    }
+                    // Ensures file is meant to be decrypted.
+                    Task foundTask = taskManager.searchTask("decrypt", file.name);
+                    if (foundTask == null)
+                    {
+                        Print("This file is not part of any decrypt task");
+                        break;
+                    }
+
+                    TaskFunction("Decrypt", 0.05f, () =>
+                    {
+                        SetFileEncryption(fileName, false);
+                        Print("File " + fileName + " decrypted");
+                    });
                 }
                 else
                 {
-                    currentFolder.encrypted = false;
-                    Print("Current folder decrypted");
+                    TaskFunction("Decrypt", 0.05f, () =>
+                    {
+                        currentFolder.encrypted = false;
+                        Print("Current folder decrypted");
+                    });
                 }
                 break;
 
-            case "transfer":
-                if (parts.Length < 2)
-                {
-                    TaskFunction("Transfer", 0.025f);
-                }
-                else
-                {
+            // case "transfer":
+            //     if (parts.Length < 2)
+            //     {
+            //         TaskFunction("Transfer", 0.025f);
+            //     }
+            //     else
+            //     {
 
-                }
-                break;
+            //     }
+            //     break;
 
             default:
                 Print("Unknown command");
@@ -232,12 +314,58 @@ public class TerminalManager : MonoBehaviour
         PrintPrompt();
     }
 
-    void TaskFunction(string taskOperation, float fillUpSpeed)
+    void TaskFunction(string taskOperation, float fillUpSpeed, System.Action onComplete)
     {
+        // StartCoroutine(TaskRoutine(taskOperation, fillUpSpeed, onComplete));
+        // TaskRunner.Instance.RunTask(fillUpSpeed, onComplete);
 
-        popupText.text = taskOperation + "ing file...";
-        popupWindow.SetActive(true);
-        taskProgressBar.StartProgress(fillUpSpeed);
+        // SPAWN UI FIRST
+        GameObject instance = Instantiate(progressBarPrefab, uiParent);
+
+        ProgressBar pb = instance.GetComponent<ProgressBar>();
+
+        TMP_Text text = pb.ProgressBarText;
+        text.text = taskOperation + "ing file...";
+
+        // start visual animation
+        pb.StartProgress(fillUpSpeed);
+
+        // ⚙ run actual logic in background
+        TaskRunner.Instance.RunTask(fillUpSpeed, () =>
+        {
+            onComplete?.Invoke();
+
+            // optional: close UI after logic completes
+            if (instance != null)
+                Destroy(instance, 1.5f);
+        });
+    }
+
+    IEnumerator TaskRoutine(string taskOperation, float fillUpSpeed, System.Action onComplete)
+    {
+        // Create new instance
+        GameObject instance = Instantiate(progressBarPrefab, uiParent);
+
+        ProgressBar pb = instance.GetComponent<ProgressBar>();
+
+        // Get text from prefab
+        TMP_Text text = pb.ProgressBarText;
+        text.text = taskOperation + "ing file...";
+
+        // Start progress
+        pb.StartProgress(fillUpSpeed);
+
+        // Wait until finished
+        // yield return new WaitUntil(() => pb.finished);
+        yield return new WaitForSeconds(10f);
+
+        // Execute action AFTER progress
+        onComplete?.Invoke();
+
+        // Wait a bit before destroying (so user sees "finished")
+        yield return new WaitForSeconds(2f);
+
+        Destroy(instance); // CLEANUP
     }
 
     void ChangeDirectory(string folderName)

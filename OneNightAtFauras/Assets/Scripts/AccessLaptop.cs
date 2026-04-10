@@ -3,9 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class AccessLaptop : MonoBehaviour
 {
-    // Access laptop
+    public GameObject mainRoomCanvas;
+
     public void AccessLaptopButton()
     {
-        SceneManager.LoadScene("Laptop");
+        mainRoomCanvas.SetActive(false);
+        SceneManager.LoadScene("Laptop", LoadSceneMode.Additive);
     }
 }
