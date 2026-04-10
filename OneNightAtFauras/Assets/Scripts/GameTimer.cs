@@ -99,7 +99,7 @@ public class GameTimer : MonoBehaviour
             taskManager.taskList.tasks.Count == 0)
         {
             Debug.Log("You won!");
-            SceneManager.LoadScene("GameOver");
+            SceneManager.LoadScene("Winner");
         }
     }
 
