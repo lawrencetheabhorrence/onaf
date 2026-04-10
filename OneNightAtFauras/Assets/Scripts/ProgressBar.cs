@@ -1,54 +1,69 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Collections;
 
 public class ProgressBar : MonoBehaviour
 {
     private Slider slider;
-    public float fillSpeed;
-    private float targetProgress = 0;
+
+    public float fillSpeed = 1f;
+    private bool running = false;
 
     public TMP_Text ProgressBarText;
     public GameObject popupWindow;
-
-    public bool finished = false;
 
     void Awake()
     {
         slider = GetComponent<Slider>();
     }
 
-    void Start()
+    void OnEnable()
     {
-
+        // IMPORTANT: reset every time UI is shown
+        ResetBar();
     }
+
     void Update()
     {
-        if (slider.value < targetProgress)
-        {
-            slider.value += fillSpeed * Time.deltaTime;
-        }
+        if (!running) return;
 
-        if (!finished && slider.value >= 1f)
+        slider.value += fillSpeed * Time.deltaTime;
+
+        if (slider.value >= 1f)
         {
-            finished = true;
+            slider.value = 1f;
+            running = false;
+
             ProgressBarText.text = "Task finished...";
-            StartCoroutine(ClosePopup());
+
+            Invoke(nameof(ClosePopup), 2f);
         }
     }
 
-    public void StartProgress(float givenFillSpeed)
+    public void StartProgress(float speed)
     {
-        slider.value = 0;
-        fillSpeed = givenFillSpeed;
-        targetProgress = 1f;
-        finished = false;
+        fillSpeed = speed;
+        ResetBar();
+        running = true;
     }
 
-    IEnumerator ClosePopup()
+    void ResetBar()
     {
-        yield return new WaitForSeconds(2f);
-        popupWindow.SetActive(false);
+        StopAllCoroutines();
+        CancelInvoke();
+
+        slider.value = 0f;
+        running = false;
+
+        if (ProgressBarText != null)
+            ProgressBarText.text = "Processing...";
+    }
+
+    void ClosePopup()
+    {
+        if (popupWindow != null)
+            popupWindow.SetActive(false);
+
+        ResetBar();
     }
 }

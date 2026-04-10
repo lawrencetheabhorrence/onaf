@@ -15,6 +15,8 @@ public class HideButton : MonoBehaviour
     private Vector3 leftHidePoint;
     private Vector3 rightHidePoint;
 
+    public bool isHiding = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,26 +41,25 @@ public class HideButton : MonoBehaviour
 
     void HideLeft() {
         if (!inTransition) {
-            Debug.Log("Hiding Left");
             prehidePosition = transform.position;
             Move(leftHidePoint);
+            isHiding = true;
         }
     }
 
-
     void HideRight() {
         if (!inTransition) {
-            Debug.Log("Hiding Right");
             prehidePosition = transform.position;
             Move(rightHidePoint);
+            isHiding = true;
         }
     }
 
     void Unhide()
     {
         if(!inTransition){
-            Debug.Log("Visible");
             Move(prehidePosition);
+            isHiding = false;
         }
     }
 

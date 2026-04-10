@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using static TaskManager;
 
 public class TaskManager : MonoBehaviour
 {
@@ -11,13 +12,18 @@ public class TaskManager : MonoBehaviour
     public TMP_Text taskOutput;
 
     public TextAsset taskJSON;
-    TaskList taskList;
+    public TaskList taskList;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         taskList = JsonUtility.FromJson<TaskList>(taskJSON.text);
         UpdateTaskOutput();
+    }
+
+    void Update()
+    {
+        Debug.Log(taskList.tasks.Count);
     }
 
     [System.Serializable]

@@ -16,7 +16,13 @@
 							"type": "file",
 							"encrypted": false,
 							"children": []
-						}
+						}, 
+						{
+							"name": "test2",
+							"type": "file",
+							"encrypted": false,
+							"children": []
+						} 
 					]
 				}
 			]
