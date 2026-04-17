@@ -484,6 +484,8 @@ MonoBehaviour:
   timerOn: 0
   timeRemaining: 0
   timerText: {fileID: 0}
+  hour: 0
+  taskManager: {fileID: 0}
 --- !u!1 &1364800860
 GameObject:
   m_ObjectHideFlags: 0
