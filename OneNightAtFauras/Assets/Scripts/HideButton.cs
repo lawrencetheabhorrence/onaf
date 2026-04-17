@@ -66,7 +66,6 @@ public class HideButton : MonoBehaviour
 
     void Update() {
         if (inTransition) {
-            Debug.Log("Hide moving");
             float distCovered = (Time.time - startTime) * speed;
             float fracJourney = distCovered / journeyLength;
             transform.position = Vector3.Lerp(startPosition, endPosition, fracJourney);
