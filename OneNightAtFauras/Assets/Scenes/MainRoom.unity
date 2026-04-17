@@ -1501,10 +1501,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardAI
   currentState: 0
-  minSpawnDelay: 5
-  maxSpawnDelay: 7
-  timeOnCamera: 6
-  timeAtDoor: 7
+  minSpawnDelay: 20
+  maxSpawnDelay: 40
+  timeOnCamera: 8
+  timeAtDoor: 5
   isLeftDoor: 0
   guardSpriteLeft: {fileID: 1311575212}
   guardSpriteRight: {fileID: 2110808759}
