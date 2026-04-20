@@ -7,10 +7,10 @@ public class GuardAI : MonoBehaviour
 
     public GuardState currentState = GuardState.Inactive;
 
-    public float minSpawnDelay = 5f;
-    public float maxSpawnDelay = 7f;
-    public float timeOnCamera = 6f;
-    public float timeAtDoor = 7f;
+    public float minSpawnDelay = 20f;
+    public float maxSpawnDelay = 40f;
+    public float timeOnCamera = 8f;
+    public float timeAtDoor = 5f;
 
     private float timer;
     public bool isLeftDoor;
