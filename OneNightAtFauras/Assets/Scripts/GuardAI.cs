@@ -46,10 +46,15 @@ public class GuardAI : MonoBehaviour
                 break;
 
             case GuardState.AtDoor:
-                if (hideButton != null && !hideButton.isHiding)
-                    TriggerGameOver();
-                else if (timer <= 0)
-                    Despawn();
+                if (hideButton != null)
+                {
+                    bool correctHide = (isLeftDoor && hideButton.isHidingLeft) ||
+                                       (!isLeftDoor && hideButton.isHidingRight);
+                    if (!correctHide)
+                        TriggerGameOver();
+                    else if (timer <= 0)
+                        Despawn();
+                }
                 break;
         }
     }
