@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -20}
   m_SizeDelta: {x: 1336, y: 756}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &212741181
@@ -169,14 +169,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.62352943, g: 0.050943315, b: 0.050943315, a: 1}
+  m_Color: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 04411e60ea3f85b40af566a0b4de91a5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7b1147f71092f4d40b5865d480f03ef5, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -518,6 +518,8 @@ MonoBehaviour:
   jumpscareImage: {fileID: 212741179}
   blackScreen: {fileID: 2146824988}
   jumpscareTime: 2
+  startScale: 2
+  endScale: 5
 --- !u!4 &1364800862
 Transform:
   m_ObjectHideFlags: 0
