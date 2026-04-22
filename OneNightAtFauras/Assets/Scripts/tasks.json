@@ -1,28 +1,28 @@
 {
   "tasks": [
     {
-      "type": "encrypt",
-      "target": "grade_report_final.pdf"
+      "type": "decrypt",
+      "target": "disciplinary_notice.pdf"
     },
     {
       "type": "encrypt",
-      "target": "answer_key.docx"
+      "target": "answer_key.txt"
     },
     {
       "type": "encrypt",
-      "target": "midterm_answers.pdf"
+      "target": "final_output_presentation.pptx"
+    },
+    {
+      "type": "decrypt",
+      "target": "games.exe"
+    },
+    {
+      "type": "decrypt",
+      "target": "final_report_card.pdf"
     },
     {
       "type": "encrypt",
-      "target": "late_submission_excuse.msg"
-    },
-    {
-      "type": "encrypt",
-      "target": "source_code_final.zip"
-    },
-    {
-      "type": "encrypt",
-      "target": "disciplinary_record.txt"
+      "target": "Player_Deliverable9_COA.pdf"
     }
   ]
 }
