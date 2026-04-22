@@ -153,9 +153,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3.675171, y: -6.7198486}
+  m_AnchoredPosition: {x: -3.675171, y: -74.6637}
   m_SizeDelta: {x: 1343.3506, y: 1358.8779}
-  m_Pivot: {x: 0.5, y: 0.75}
+  m_Pivot: {x: 0.5, y: 0.7}
 --- !u!114 &212741181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7b1147f71092f4d40b5865d480f03ef5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a3bf794fd7d76784f8572137f306b272, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
