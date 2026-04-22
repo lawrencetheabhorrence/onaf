@@ -20,6 +20,10 @@ public class GuardAI : MonoBehaviour
 
     private HideButton hideButton;
 
+    //SFX Sets
+    [SerializeField] private AudioClip[] footstepSoundClips;
+    [SerializeField] private AudioClip[] atDoorSoundClips;
+
     void Start()
     {
         DontDestroyOnLoad(gameObject);
@@ -72,6 +76,7 @@ public class GuardAI : MonoBehaviour
         currentState = GuardState.OnCamera;
         timer = timeOnCamera;
         Debug.Log("Guard on camera! " + (isLeftDoor ? "Left Door" : "Right Door"));
+        SoundManager.instance.PlayRandomSoundClip(footstepSoundClips, transform, 1f);
     }
 
     void MoveToDoor()
@@ -85,6 +90,7 @@ public class GuardAI : MonoBehaviour
             guardSpriteRight.SetActive(true);
 
         Debug.Log("Guard at door! " + (isLeftDoor ? "Left Door" : "Right Door"));
+        SoundManager.instance.PlayRandomSoundClip(atDoorSoundClips, transform, 1f);
     }
 
     void Despawn()
