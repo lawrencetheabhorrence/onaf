@@ -31,4 +31,13 @@ public class SoundManager : MonoBehaviour
         int rand = Random.Range(0, audioClips.Length);
         PlaySoundClip(audioClips[rand], spawnTransform, volume);
     }
+
+    public void LoopSoundClip(AudioClip audioClip, Transform spawnTransform, float volume)
+    {
+        AudioSource audioSource = Instantiate(soundObject, spawnTransform.position, Quaternion.identity);
+        audioSource.clip = audioClip;
+        audioSource.volume = volume;
+        audioSource.loop = true;
+        audioSource.Play();
+    }
 }

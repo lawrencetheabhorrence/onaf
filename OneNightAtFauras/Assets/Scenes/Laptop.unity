@@ -680,6 +680,7 @@ MonoBehaviour:
   taskManager: {fileID: 1580080315}
   taskRunner: {fileID: 1415070227}
   fileJSON: {fileID: 4900000, guid: 77ffb3e3835a5e02f8c94878f661a212, type: 3}
+  newLineSoundClip: {fileID: 8300000, guid: 51c59e73dca98dbee92ff06025177619, type: 3}
 --- !u!1 &250584694
 GameObject:
   m_ObjectHideFlags: 0
@@ -1559,6 +1560,7 @@ MonoBehaviour:
   TerminalScreen: {fileID: 0}
   CameraScreen: {fileID: 0}
   LaptopScreen: {fileID: 0}
+  transitionSoundClips: []
 --- !u!1 &719449016
 GameObject:
   m_ObjectHideFlags: 0
@@ -3257,6 +3259,7 @@ MonoBehaviour:
   TerminalScreen: {fileID: 1606300481}
   CameraScreen: {fileID: 1962602411}
   LaptopScreen: {fileID: 1003521874}
+  transitionSoundClips: []
 --- !u!1 &1280038334
 GameObject:
   m_ObjectHideFlags: 0
@@ -4681,6 +4684,7 @@ MonoBehaviour:
   taskJSON: {fileID: 4900000, guid: d902fa5296d24576c91b3ef7f849aecf, type: 3}
   taskList:
     tasks: []
+  taskCompleteSoundClip: {fileID: 0}
 --- !u!1 &1606300478
 GameObject:
   m_ObjectHideFlags: 0

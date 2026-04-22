@@ -12,7 +12,6 @@ public class GameTimer : MonoBehaviour
     public int hour;
     public TaskManager taskManager;
 
-
     void Start()
     {
         timerOn = true;

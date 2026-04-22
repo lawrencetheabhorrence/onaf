@@ -9,8 +9,11 @@ public class GameOverSequence : MonoBehaviour
 
     public float startScale = 2f;
     public float endScale = 5f;
+    public int scenario = 0;
 
     private float timer;
+    [SerializeField] private AudioClip[] gameOverSoundClips;
+
 
     void Start()
     {
@@ -21,6 +24,8 @@ public class GameOverSequence : MonoBehaviour
 
         //Set initial scale
         jumpscareImage.transform.localScale = Vector3.one * startScale;
+
+        SoundManager.instance.PlayRandomSoundClip(gameOverSoundClips, transform, 1f);
     }
 
     void Update()

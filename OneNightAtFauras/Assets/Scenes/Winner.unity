@@ -520,6 +520,9 @@ MonoBehaviour:
   jumpscareTime: 2
   startScale: 2
   endScale: 5
+  scenario: 0
+  gameOverSoundClips:
+  - {fileID: 8300000, guid: a109b114a73ac57c4842a0cd71499a56, type: 3}
 --- !u!4 &1364800862
 Transform:
   m_ObjectHideFlags: 0

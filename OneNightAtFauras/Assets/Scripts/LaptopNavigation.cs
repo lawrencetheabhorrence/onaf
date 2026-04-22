@@ -43,6 +43,7 @@ public class GoToTerminal : MonoBehaviour
     public CanvasGroup TerminalScreen;
     public CanvasGroup CameraScreen;
     public CanvasGroup LaptopScreen;
+    [SerializeField] private AudioClip[] transitionSoundClips;
 
     void Awake()
     {
@@ -56,6 +57,7 @@ public class GoToTerminal : MonoBehaviour
         Show(TerminalScreen);
         Hide(CameraScreen);
         Hide(LaptopScreen);
+        SoundManager.instance.PlayRandomSoundClip(transitionSoundClips, transform, 1f);
     }
 
     public void goToCameraSystem()
@@ -63,6 +65,7 @@ public class GoToTerminal : MonoBehaviour
         Show(CameraScreen);
         Hide(TerminalScreen);
         Hide(LaptopScreen);
+        SoundManager.instance.PlayRandomSoundClip(transitionSoundClips, transform, 1f);
     }
 
     public void goToLaptopScreen()
@@ -70,6 +73,7 @@ public class GoToTerminal : MonoBehaviour
         Show(LaptopScreen);
         Hide(TerminalScreen);
         Hide(CameraScreen);
+        SoundManager.instance.PlayRandomSoundClip(transitionSoundClips, transform, 1f);
     }
 
     void Show(CanvasGroup cg)

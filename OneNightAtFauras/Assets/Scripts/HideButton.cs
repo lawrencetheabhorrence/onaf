@@ -19,6 +19,8 @@ public class HideButton : MonoBehaviour
     public bool isHidingLeft = false;
     public bool isHidingRight = false;
 
+    [SerializeField] private AudioClip[] hideSoundClips;
+
     void Start()
     {
         leftButton.onClick.AddListener(HideLeft);
@@ -37,6 +39,7 @@ public class HideButton : MonoBehaviour
         startPosition = transform.position;
         endPosition = destination;
         journeyLength = Vector3.Distance(startPosition, endPosition);
+        SoundManager.instance.PlayRandomSoundClip(hideSoundClips, transform, 1f);
     }
 
     void HideLeft() {

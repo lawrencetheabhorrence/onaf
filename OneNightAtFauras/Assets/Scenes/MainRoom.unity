@@ -2368,6 +2368,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PanCamera
   panSpeed: 80
+  backgroundSoundClip: {fileID: 8300000, guid: 7e5a2981bbcb2a88983734512cadcf10, type: 3}
 --- !u!114 &1442644994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2390,6 +2391,8 @@ MonoBehaviour:
   isHiding: 0
   isHidingLeft: 0
   isHidingRight: 0
+  hideSoundClips:
+  - {fileID: 8300000, guid: bb559ded545a694c4925423cc4f92149, type: 3}
 --- !u!1 &1457211370
 GameObject:
   m_ObjectHideFlags: 0
@@ -3429,5 +3432,5 @@ SceneRoots:
   - {fileID: 1893726870}
   - {fileID: 670657724}
   - {fileID: 920923092}
-  - {fileID: 1442644992}
   - {fileID: 492537854}
+  - {fileID: 1442644992}

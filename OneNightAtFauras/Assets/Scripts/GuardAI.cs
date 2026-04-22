@@ -23,6 +23,7 @@ public class GuardAI : MonoBehaviour
     //SFX Sets
     [SerializeField] private AudioClip[] footstepSoundClips;
     [SerializeField] private AudioClip[] atDoorSoundClips;
+    
 
     void Start()
     {
@@ -74,14 +75,15 @@ public class GuardAI : MonoBehaviour
     void AppearOnCamera()
     {
         currentState = GuardState.OnCamera;
+        SoundManager.instance.PlayRandomSoundClip(footstepSoundClips, transform, 1f);
         timer = timeOnCamera;
         Debug.Log("Guard on camera! " + (isLeftDoor ? "Left Door" : "Right Door"));
-        SoundManager.instance.PlayRandomSoundClip(footstepSoundClips, transform, 1f);
     }
 
     void MoveToDoor()
     {
         currentState = GuardState.AtDoor;
+        SoundManager.instance.PlayRandomSoundClip(atDoorSoundClips, transform, 1f);
         timer = timeAtDoor;
 
         if (isLeftDoor)
@@ -90,7 +92,6 @@ public class GuardAI : MonoBehaviour
             guardSpriteRight.SetActive(true);
 
         Debug.Log("Guard at door! " + (isLeftDoor ? "Left Door" : "Right Door"));
-        SoundManager.instance.PlayRandomSoundClip(atDoorSoundClips, transform, 1f);
     }
 
     void Despawn()
