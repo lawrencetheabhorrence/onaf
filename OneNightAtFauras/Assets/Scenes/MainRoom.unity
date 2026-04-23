@@ -1372,7 +1372,9 @@ MonoBehaviour:
   footstepSoundClips:
   - {fileID: 8300000, guid: 724acc497033ea7e7b6475a6485a98ea, type: 3}
   atDoorSoundClips:
-  - {fileID: 8300000, guid: ab1dd69958c8afa1b8b55a57cc2039bb, type: 3}
+  - {fileID: 8300000, guid: cc5daa34b39733f1f83b219de9501b94, type: 3}
+  leaveDoorSoundClips:
+  - {fileID: 8300000, guid: e9f3205c3e97a0f0cbec2905d66f0879, type: 3}
 --- !u!4 &920923092
 Transform:
   m_ObjectHideFlags: 0

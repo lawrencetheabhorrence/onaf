@@ -23,6 +23,7 @@ public class GuardAI : MonoBehaviour
     //SFX Sets
     [SerializeField] private AudioClip[] footstepSoundClips;
     [SerializeField] private AudioClip[] atDoorSoundClips;
+    [SerializeField] private AudioClip[] leaveDoorSoundClips;
     
 
     void Start()
@@ -96,6 +97,7 @@ public class GuardAI : MonoBehaviour
 
     void Despawn()
     {
+        SoundManager.instance.PlayRandomSoundClip(leaveDoorSoundClips, transform, 1f);
         guardSpriteLeft.SetActive(false);
         guardSpriteRight.SetActive(false);
         Debug.Log("Guard despawned.");
