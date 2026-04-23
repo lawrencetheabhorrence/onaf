@@ -97,4 +97,36 @@ public class GuardTests
 
         Assert.That((isLeft && guardRoomLeft.activeInHierarchy) || (!isLeft && guardRoomRight.activeInHierarchy), Is.True, "Guard sprite is not visible. Right: " + guardRoomRight.activeInHierarchy + ". Left: " + guardRoomLeft.activeInHierarchy);
     }
+
+    [UnityTest]
+    public IEnumerator GameOverWhenNotHiding()
+    {
+        var GuardManager = GameObject.Find("GuardManager");
+        GuardAI GuardScript = GuardManager.GetComponent<GuardAI>();
+        yield return new WaitUntil(() => GuardScript.currentState == GuardAI.GuardState.AtDoor);
+        // give some time for it to load
+        yield return new WaitForSeconds(5f);
+        Scene currentScene =  SceneManager.GetActiveScene();
+        Assert.That(currentScene.name == "GameOver", "Not yet game over. Current Scene: " + currentScene.name);
+    }
+
+    [UnityTest]
+    public IEnumerator NoGameOverWhenHiding()
+    {
+        var GuardManager = GameObject.Find("GuardManager");
+        GuardAI GuardScript = GuardManager.GetComponent<GuardAI>();
+        yield return new WaitUntil(() => GuardScript.currentState == GuardAI.GuardState.OnCamera);
+        Button hideButton = GuardScript.isLeftDoor ? GameObject.Find("Left Hide Button").GetComponent<Button>() : GameObject.Find("Right Hide Button").GetComponent<Button>();
+        hideButton.onClick.Invoke();
+        yield return null;
+        yield return new WaitUntil(() => GuardScript.currentState == GuardAI.GuardState.AtDoor);
+        var timeElapsed = 0f;
+        while (GuardScript.currentState == GuardAI.GuardState.AtDoor)
+        {
+            timeElapsed += Time.deltaTime;
+        }
+        
+        Assert.That(GuardScript.currentState == GuardAI.GuardState.Inactive, "Guard is in wrong state. Current state: " + GuardScript.currentState);
+        Assert.That(myApproximate(timeElapsed, GuardScript.timeAtDoor, 0.5f), "Waiting time for guard at door is wrong. Time elapsed: " + timeElapsed, ". Correct time: " + GuardScript.timeAtDoor);
+    }
 }
