@@ -3259,7 +3259,8 @@ MonoBehaviour:
   TerminalScreen: {fileID: 1606300481}
   CameraScreen: {fileID: 1962602411}
   LaptopScreen: {fileID: 1003521874}
-  transitionSoundClips: []
+  transitionSoundClips:
+  - {fileID: 8300000, guid: 1741bf4f02e8de7478e65177e6078bf7, type: 3}
 --- !u!1 &1280038334
 GameObject:
   m_ObjectHideFlags: 0
