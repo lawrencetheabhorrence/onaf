@@ -18,6 +18,7 @@ public class HideButton : MonoBehaviour
     public bool isHiding = false;
     public bool isHidingLeft = false;
     public bool isHidingRight = false;
+    [SerializeField] private AudioClip hideSoundClip;
 
     void Start()
     {
@@ -37,6 +38,8 @@ public class HideButton : MonoBehaviour
         startPosition = transform.position;
         endPosition = destination;
         journeyLength = Vector3.Distance(startPosition, endPosition);
+        // play soundFXObject (full volume default)
+        SoundFXManager.instance.PlaySoundFXClip(hideSoundClip, transform, 1f);
     }
 
     void HideLeft() {

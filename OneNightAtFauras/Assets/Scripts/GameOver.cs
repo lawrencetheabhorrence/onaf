@@ -11,6 +11,9 @@ public class GameOverSequence : MonoBehaviour
     public float endScale = 5f;
 
     private float timer;
+    private bool hasTriggeredGameOver = false;
+    [SerializeField] private AudioClip jumpscareClip;
+    [SerializeField] private AudioClip gameoverClip;
 
     void Start()
     {
@@ -21,6 +24,8 @@ public class GameOverSequence : MonoBehaviour
 
         //Set initial scale
         jumpscareImage.transform.localScale = Vector3.one * startScale;
+        // play jumpscareSFX
+        SoundFXManager.instance.PlaySoundFXClip(jumpscareClip, transform, 1f);
     }
 
     void Update()
@@ -36,6 +41,18 @@ public class GameOverSequence : MonoBehaviour
         {
             jumpscareImage.SetActive(false);
             blackScreen.SetActive(true);
+            // stop jumpscare SFX
+            SoundFXManager.instance.StopSound();
+
+            if (timer <= 0 && !hasTriggeredGameOver)
+            {
+                hasTriggeredGameOver = true;
+
+                jumpscareImage.SetActive(false);
+                blackScreen.SetActive(true);
+                // play gameoverSFX
+                SoundFXManager.instance.PlaySoundFXClip(gameoverClip, transform, 1f);
+            }
         }
     }
 }

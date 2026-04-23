@@ -1559,6 +1559,8 @@ MonoBehaviour:
   TerminalScreen: {fileID: 0}
   CameraScreen: {fileID: 0}
   LaptopScreen: {fileID: 0}
+  switchScreenClip: {fileID: 0}
+  camStaticClip: {fileID: 0}
 --- !u!1 &719449016
 GameObject:
   m_ObjectHideFlags: 0
@@ -3257,6 +3259,8 @@ MonoBehaviour:
   TerminalScreen: {fileID: 1606300481}
   CameraScreen: {fileID: 1962602411}
   LaptopScreen: {fileID: 1003521874}
+  switchScreenClip: {fileID: 8300000, guid: 518bd9d4abd54094a97ba31c67a6e66b, type: 3}
+  camStaticClip: {fileID: 8300000, guid: 65ba1403eb1a4af40a996b0af1d6f89f, type: 3}
 --- !u!1 &1280038334
 GameObject:
   m_ObjectHideFlags: 0
@@ -4469,7 +4473,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 214134469}
   m_HandleRect: {fileID: 214134468}
   m_Direction: 2
-  m_Value: 0.64454293
+  m_Value: 0.6445428
   m_Size: 0.2049521
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -5392,6 +5396,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Camera1_NoGuard: {fileID: 1212438372}
   Camera2_NoGuard: {fileID: 42400235}
+  switchCameraClip: {fileID: 8300000, guid: 1741bf4f02e8de7478e65177e6078bf7, type: 3}
 --- !u!225 &1962602411
 CanvasGroup:
   m_ObjectHideFlags: 0

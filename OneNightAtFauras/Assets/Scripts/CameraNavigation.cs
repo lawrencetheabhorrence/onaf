@@ -32,6 +32,7 @@ public class CameraNavigation : MonoBehaviour
 {
     public CanvasGroup Camera1_NoGuard;
     public CanvasGroup Camera2_NoGuard;
+    [SerializeField] private AudioClip switchCameraClip;
 
     void Awake()
     {
@@ -56,6 +57,8 @@ public class CameraNavigation : MonoBehaviour
         cg.alpha = 1;
         cg.interactable = true;
         cg.blocksRaycasts = true;
+        // play soundFXObject
+        SoundFXManager.instance.PlaySoundFXClip(switchCameraClip, transform, 1f);
     }
 
     void Hide(CanvasGroup cg)

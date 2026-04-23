@@ -43,6 +43,8 @@ public class GoToTerminal : MonoBehaviour
     public CanvasGroup TerminalScreen;
     public CanvasGroup CameraScreen;
     public CanvasGroup LaptopScreen;
+    [SerializeField] private AudioClip switchScreenClip;
+    [SerializeField] private AudioClip camStaticClip;
 
     void Awake()
     {
@@ -56,6 +58,7 @@ public class GoToTerminal : MonoBehaviour
         Show(TerminalScreen);
         Hide(CameraScreen);
         Hide(LaptopScreen);
+        SoundFXManager.instance.StopLoopingSound();
     }
 
     public void goToCameraSystem()
@@ -63,6 +66,8 @@ public class GoToTerminal : MonoBehaviour
         Show(CameraScreen);
         Hide(TerminalScreen);
         Hide(LaptopScreen);
+        // play looping camera soundFXObject
+        SoundFXManager.instance.PlayLoopingSound(camStaticClip, 1f);
     }
 
     public void goToLaptopScreen()
@@ -70,6 +75,7 @@ public class GoToTerminal : MonoBehaviour
         Show(LaptopScreen);
         Hide(TerminalScreen);
         Hide(CameraScreen);
+        SoundFXManager.instance.StopLoopingSound();
     }
 
     void Show(CanvasGroup cg)
@@ -77,6 +83,8 @@ public class GoToTerminal : MonoBehaviour
         cg.alpha = 1;
         cg.interactable = true;
         cg.blocksRaycasts = true;
+        // play soundFXObject
+        SoundFXManager.instance.PlaySoundFXClip(switchScreenClip, transform, 1f);
     }
 
     void Hide(CanvasGroup cg)

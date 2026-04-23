@@ -520,6 +520,8 @@ MonoBehaviour:
   jumpscareTime: 2
   startScale: 2
   endScale: 5
+  jumpscareClip: {fileID: 8300000, guid: 4acadc85bc74d37478ca7adfce5e0876, type: 3}
+  gameoverClip: {fileID: 8300000, guid: 9d76d9afce2e82e49a832a75188a09c3, type: 3}
 --- !u!4 &1364800862
 Transform:
   m_ObjectHideFlags: 0

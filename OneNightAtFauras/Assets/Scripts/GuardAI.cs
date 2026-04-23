@@ -19,6 +19,8 @@ public class GuardAI : MonoBehaviour
     public GameObject guardSpriteRight;
 
     private HideButton hideButton;
+    [SerializeField] private AudioClip doorEnterClip;
+    [SerializeField] private AudioClip doorCloseClip;
 
     void Start()
     {
@@ -78,6 +80,8 @@ public class GuardAI : MonoBehaviour
     {
         currentState = GuardState.AtDoor;
         timer = timeAtDoor;
+        // Guard enter door SFX
+        SoundFXManager.instance.PlaySoundFXClip(doorEnterClip, transform, 1f);
 
         if (isLeftDoor)
             guardSpriteLeft.SetActive(true);
@@ -91,6 +95,8 @@ public class GuardAI : MonoBehaviour
     {
         guardSpriteLeft.SetActive(false);
         guardSpriteRight.SetActive(false);
+        // Guard exit door SFX
+        SoundFXManager.instance.PlaySoundFXClip(doorCloseClip, transform, 1f);
         Debug.Log("Guard despawned.");
         StartInactive();
     }
