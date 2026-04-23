@@ -1362,8 +1362,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardAI
   currentState: 0
-  minSpawnDelay: 25
-  maxSpawnDelay: 40
+  minSpawnDelay: 5
+  maxSpawnDelay: 10
   timeOnCamera: 8
   timeAtDoor: 5
   isLeftDoor: 0

@@ -40,13 +40,16 @@ using UnityEngine;
 
 public class GoToTerminal : MonoBehaviour
 {
-    public CanvasGroup TerminalScreen;
-    public CanvasGroup CameraScreen;
-    public CanvasGroup LaptopScreen;
+    CanvasGroup TerminalScreen;
+    CanvasGroup CameraScreen;
+    CanvasGroup LaptopScreen;
     [SerializeField] private AudioClip[] transitionSoundClips;
 
     void Awake()
     {
+        TerminalScreen = GameObject.Find("TerminalScreen").GetComponent<CanvasGroup>();
+        CameraScreen = GameObject.Find("CameraScreen").GetComponent<CanvasGroup>();
+        LaptopScreen = GameObject.Find("LaptopScreen").GetComponent<CanvasGroup>();
         Show(LaptopScreen);
         Hide(TerminalScreen);
         Hide(CameraScreen);
