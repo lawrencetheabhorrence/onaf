@@ -13,6 +13,7 @@ public class TaskManager : MonoBehaviour
 
     public TextAsset taskJSON;
     public TaskList taskList;
+    [SerializeField] private AudioClip taskCompleteSoundClip;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -64,6 +65,7 @@ public class TaskManager : MonoBehaviour
 
     public void completeTask(Task task)
     {
+        SoundManager.instance.PlaySoundClip(taskCompleteSoundClip, transform, 1f);
         Debug.Log("task " + task.type + " " + task.target + " is completing");
         taskList.tasks.Remove(task);
         Debug.Log("task " + task.type + " " + task.target + " is completed");

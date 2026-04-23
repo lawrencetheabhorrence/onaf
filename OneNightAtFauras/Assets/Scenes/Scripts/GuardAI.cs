@@ -20,6 +20,12 @@ public class GuardAI : MonoBehaviour
 
     private HideButton hideButton;
 
+    //SFX Sets
+    [SerializeField] private AudioClip[] footstepSoundClips;
+    [SerializeField] private AudioClip[] atDoorSoundClips;
+    [SerializeField] private AudioClip[] leaveDoorSoundClips;
+    
+
     void Start()
     {
         DontDestroyOnLoad(gameObject);
@@ -46,10 +52,15 @@ public class GuardAI : MonoBehaviour
                 break;
 
             case GuardState.AtDoor:
-                if (hideButton != null && !hideButton.isHiding)
-                    TriggerGameOver();
-                else if (timer <= 0)
-                    Despawn();
+                if (hideButton != null)
+                {
+                    bool correctHide = (isLeftDoor && hideButton.isHidingLeft) ||
+                                       (!isLeftDoor && hideButton.isHidingRight);
+                    if (!correctHide)
+                        TriggerGameOver();
+                    else if (timer <= 0)
+                        Despawn();
+                }
                 break;
         }
     }
@@ -65,6 +76,7 @@ public class GuardAI : MonoBehaviour
     void AppearOnCamera()
     {
         currentState = GuardState.OnCamera;
+        SoundManager.instance.PlayRandomSoundClip(footstepSoundClips, transform, 1f);
         timer = timeOnCamera;
         Debug.Log("Guard on camera! " + (isLeftDoor ? "Left Door" : "Right Door"));
     }
@@ -72,6 +84,7 @@ public class GuardAI : MonoBehaviour
     void MoveToDoor()
     {
         currentState = GuardState.AtDoor;
+        SoundManager.instance.PlayRandomSoundClip(atDoorSoundClips, transform, 1f);
         timer = timeAtDoor;
 
         if (isLeftDoor)
@@ -84,6 +97,7 @@ public class GuardAI : MonoBehaviour
 
     void Despawn()
     {
+        SoundManager.instance.PlayRandomSoundClip(leaveDoorSoundClips, transform, 1f);
         guardSpriteLeft.SetActive(false);
         guardSpriteRight.SetActive(false);
         Debug.Log("Guard despawned.");

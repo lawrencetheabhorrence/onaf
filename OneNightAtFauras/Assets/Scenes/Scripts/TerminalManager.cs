@@ -33,6 +33,8 @@ public class TerminalManager : MonoBehaviour
     int historyIndex = -1;
     string SavePath => Application.persistentDataPath + "/files_save.json";
 
+    [SerializeField] private AudioClip newLineSoundClip;
+
     class Folder
     {
         public string folderName;
@@ -311,6 +313,7 @@ public class TerminalManager : MonoBehaviour
                 break;
         }
 
+        SoundManager.instance.PlaySoundClip(newLineSoundClip, transform, 1f);
         PrintPrompt();
     }
 

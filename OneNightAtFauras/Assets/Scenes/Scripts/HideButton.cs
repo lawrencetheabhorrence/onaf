@@ -16,8 +16,11 @@ public class HideButton : MonoBehaviour
     private Vector3 rightHidePoint;
 
     public bool isHiding = false;
+    public bool isHidingLeft = false;
+    public bool isHidingRight = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private AudioClip[] hideSoundClips;
+
     void Start()
     {
         leftButton.onClick.AddListener(HideLeft);
@@ -25,7 +28,6 @@ public class HideButton : MonoBehaviour
         leftUnhideButton.onClick.AddListener(Unhide);
         rightUnhideButton.onClick.AddListener(Unhide);
 
-        //negated position because the backdrop is moving, not the camera
         leftHidePoint = -leftHideView.transform.localPosition;
         rightHidePoint = -rightHideView.transform.localPosition;
     }
@@ -37,6 +39,7 @@ public class HideButton : MonoBehaviour
         startPosition = transform.position;
         endPosition = destination;
         journeyLength = Vector3.Distance(startPosition, endPosition);
+        SoundManager.instance.PlayRandomSoundClip(hideSoundClips, transform, 1f);
     }
 
     void HideLeft() {
@@ -44,6 +47,8 @@ public class HideButton : MonoBehaviour
             prehidePosition = transform.position;
             Move(leftHidePoint);
             isHiding = true;
+            isHidingLeft = true;
+            isHidingRight = false;
         }
     }
 
@@ -52,6 +57,8 @@ public class HideButton : MonoBehaviour
             prehidePosition = transform.position;
             Move(rightHidePoint);
             isHiding = true;
+            isHidingLeft = false;
+            isHidingRight = true;
         }
     }
 
@@ -60,9 +67,10 @@ public class HideButton : MonoBehaviour
         if(!inTransition){
             Move(prehidePosition);
             isHiding = false;
+            isHidingLeft = false;
+            isHidingRight = false;
         }
     }
-
 
     void Update() {
         if (inTransition) {

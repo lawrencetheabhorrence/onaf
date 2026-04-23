@@ -7,9 +7,11 @@ public class PanCamera : MonoBehaviour
     public float panSpeed = 30;
     const float minXTransform = -200;
     const float maxXTransform = 0;
+    [SerializeField] private AudioClip backgroundSoundClip;
 
     void Start() {
         mouseAction = InputSystem.actions.FindAction("PanCamera");
+        SoundManager.instance.LoopSoundClip(backgroundSoundClip, transform, 1f);
     }
 
     void Update() {

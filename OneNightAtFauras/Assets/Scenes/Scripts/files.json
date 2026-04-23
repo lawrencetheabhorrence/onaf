@@ -1,0 +1,210 @@
+{
+    "name": "",
+    "type": "folder",
+    "children": [
+        {
+            "name": "Documents",
+            "type": "folder",
+            "children": [
+                {
+                    "name": "Administrative",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "attendance_log_2024.xlsx",
+                            "type": "file",
+                            "encrypted": true,
+                            "children": []
+                        },
+                        {
+                            "name": "Student_Records",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "disciplinary_notice.pdf",
+                                    "type": "file",
+                                    "encrypted": false,
+                                    "children": []
+                                },
+                                {
+                                    "name": "medical_records.pdf",
+                                    "type": "file",
+                                    "encrypted": true,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Academics",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "Mathematics",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "answer_key.txt",
+                                    "type": "file",
+                                    "encrypted": false,
+                                    "children": []
+                                },
+                                {
+                                    "name": "midterm_review.pdf",
+                                    "type": "file",
+                                    "encrypted": true,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Science",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "lab1_report.docx",
+                                    "type": "file",
+                                    "encrypted": true,
+                                    "children": []
+                                },
+                                {
+                                    "name": "final_output_presentation.pptx",
+                                    "type": "file",
+                                    "encrypted": false,
+                                    "children": []
+                                },
+                                {
+                                    "name": "research_notes.txt",
+                                    "type": "file",
+                                    "encrypted": true,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Downloads",
+            "type": "folder",
+            "children": [
+                {
+                    "name": "Software",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "vscode.exe",
+                            "type": "file",
+                            "encrypted": true,
+                            "children": []
+                        },
+                        {
+                            "name": "discord.exe",
+                            "type": "file",
+                            "encrypted": true,
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "name": "Game_Mods",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "games.exe",
+                            "type": "file",
+                            "encrypted": false,
+                            "children": []
+                        },
+                        {
+                            "name": "settings.ini",
+                            "type": "file",
+                            "encrypted": true,
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Games",
+            "type": "folder",
+            "children": [
+                {
+                    "name": "Steam",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "CS50",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "hello_world.c",
+                                    "type": "file",
+                                    "encrypted": true,
+                                    "children": []
+                                },
+                                {
+                                    "name": "Player_Deliverable9_COA.pdf",
+                                    "type": "file",
+                                    "encrypted": false,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Screenshots",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "screenshot1.png",
+                                    "type": "file",
+                                    "encrypted": true,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "School",
+            "type": "folder",
+            "children": [
+                {
+                    "name": "2024",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "Archive",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "notes_backup.txt",
+                                    "type": "file",
+                                    "encrypted": true,
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "name": "ReportCards",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "final_report_card.pdf",
+                                    "type": "file",
+                                    "encrypted": false,
+                                    "children": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

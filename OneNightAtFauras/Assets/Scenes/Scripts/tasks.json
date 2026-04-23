@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "type": "decrypt",
+      "target": "disciplinary_notice.pdf"
+    },
+    {
+      "type": "encrypt",
+      "target": "answer_key.txt"
+    },
+    {
+      "type": "encrypt",
+      "target": "final_output_presentation.pptx"
+    },
+    {
+      "type": "decrypt",
+      "target": "games.exe"
+    },
+    {
+      "type": "decrypt",
+      "target": "final_report_card.pdf"
+    },
+    {
+      "type": "encrypt",
+      "target": "Player_Deliverable9_COA.pdf"
+    }
+  ]
+}

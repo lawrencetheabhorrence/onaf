@@ -46,3 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskManager
   taskOutput: {fileID: 0}
   taskJSON: {fileID: 4900000, guid: d902fa5296d24576c91b3ef7f849aecf, type: 3}
+  taskList:
+    tasks: []
+  taskCompleteSoundClip: {fileID: 8300000, guid: f9e931ce22f7233c89af4dab1b1e3901, type: 3}
