@@ -4473,7 +4473,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 214134469}
   m_HandleRect: {fileID: 214134468}
   m_Direction: 2
-  m_Value: 0.6445428
+  m_Value: 0.64454293
   m_Size: 0.2049521
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -4683,6 +4683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskManager
   taskOutput: {fileID: 886829648}
   taskJSON: {fileID: 4900000, guid: d902fa5296d24576c91b3ef7f849aecf, type: 3}
+  taskSavedJSON: {fileID: 4900000, guid: 94e4863ec55073242b7757ca8b27f7fa, type: 3}
   taskList:
     tasks: []
 --- !u!1 &1606300478

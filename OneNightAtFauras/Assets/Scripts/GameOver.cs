@@ -1,10 +1,12 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class GameOverSequence : MonoBehaviour
 {
     public GameObject jumpscareImage;
     public GameObject blackScreen;
+    public Button retryButton;
     public float jumpscareTime = 1.5f;
 
     public float startScale = 2f;
@@ -26,6 +28,8 @@ public class GameOverSequence : MonoBehaviour
         jumpscareImage.transform.localScale = Vector3.one * startScale;
         // play jumpscareSFX
         SoundFXManager.instance.PlaySoundFXClip(jumpscareClip, transform, 1f);
+
+        
     }
 
     void Update()
@@ -54,5 +58,13 @@ public class GameOverSequence : MonoBehaviour
                 SoundFXManager.instance.PlaySoundFXClip(gameoverClip, transform, 1f);
             }
         }
+        
+        retryButton.onClick.AddListener(RetryGame);
+    }
+
+    public void RetryGame()
+    {
+        SceneManager.LoadScene("MainMenu");
+        PlayerPrefs.DeleteAll();
     }
 }
