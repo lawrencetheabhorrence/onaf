@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,12 +13,20 @@ public class TaskManager : MonoBehaviour
     public TMP_Text taskOutput;
 
     public TextAsset taskJSON;
+    public TextAsset taskSavedJSON;
     public TaskList taskList;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        taskList = JsonUtility.FromJson<TaskList>(taskJSON.text);
+        if (taskSavedJSON != null && taskSavedJSON.text.Trim() != "")
+        {
+            taskList = JsonUtility.FromJson<TaskList>(taskSavedJSON.text);
+        }
+        else
+        {
+            taskList = JsonUtility.FromJson<TaskList>(taskJSON.text);
+        }
         UpdateTaskOutput();
     }
 
@@ -68,6 +77,7 @@ public class TaskManager : MonoBehaviour
         taskList.tasks.Remove(task);
         Debug.Log("task " + task.type + " " + task.target + " is completed");
         UpdateTaskOutput();
+        SaveTasks();
     }
 
     public Task searchTask(string type, string name)
@@ -81,4 +91,17 @@ public class TaskManager : MonoBehaviour
         Canvas.ForceUpdateCanvases();
     }
 
+    void SaveTasks()
+    {
+        var json = JsonUtility.ToJson(taskList);
+        StreamWriter sw = new StreamWriter("Assets/Scripts/tasks_save.json");
+        sw.Write(json);
+        sw.Close();
+    }
+
+    private void OnDestroy()
+    {
+        Debug.Log("TaskManager OnDestroy");
+        SaveTasks();
+    }
 }
